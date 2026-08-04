@@ -1,0 +1,44 @@
+experiment:
+  name: synthetic_reference
+  seed: 1729
+  horizon_months: 12
+  bootstrap_replicates: 200
+
+synthetic:
+  n_loans: 1200
+  start_month: "2015-01-01"
+  end_month: "2026-12-01"
+
+splits:
+  train_end: "2019-12-01"
+  calibration_start: "2021-01-01"
+  calibration_end: "2021-12-01"
+  hard_test_start: "2023-01-01"
+  hard_test_end: "2023-12-01"
+  final_test_start: "2025-01-01"
+  final_test_end: "2025-12-01"
+
+challenger:
+  learning_rate: 0.07
+  max_iter: 90
+  max_leaf_nodes: 23
+  min_samples_leaf: 30
+  l2_regularization: 1.0
+
+gates:
+  minimum_rows: 500
+  minimum_prepay_events: 30
+  minimum_credit_events: 15
+  minimum_brier_improvement: 0.0005
+  bootstrap_noninferiority_margin: 0.002
+  maximum_ece_regression: 0.02
+  maximum_worst_slice_regression: 0.03
+
+valuation:
+  pool_balance: 100000000.0
+  weighted_average_coupon: 0.045
+  remaining_term_months: 300
+  servicing_fee_bps: 25.0
+  loss_severity: 0.35
+  base_curve_rate: 0.04
+  market_price: 98.0

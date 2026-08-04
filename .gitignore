@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+.venv/
+.venv-qualify/
+.tools/
+.cache/
+*.tmp
+*.temp
+*.log
+logs/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Restricted and generated data
+data/raw/*
+!data/raw/.gitkeep
+data/interim/
+data/processed/
+data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv
+*.parquet
+*.joblib
+*.whl
+*.tar.gz
+
+# Generated experiment artifacts
+outputs/*
+!outputs/.gitkeep
+qualification/results/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.token
+credentials*.json

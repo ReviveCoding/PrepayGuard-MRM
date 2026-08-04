@@ -1,0 +1,16 @@
+include LICENSE
+include README.md
+include CITATION.cff
+include SECURITY.md
+include CONTRIBUTING.md
+include VERIFICATION.md
+include CHANGELOG.md
+include RELEASE_NOTES.md
+include release_candidate_handoff.json
+include qualification_manifest.json
+include Makefile
+recursive-include configs *.yaml
+recursive-include constraints *.txt
+recursive-include docs *.md
+recursive-include scripts *.ps1 *.py *.sh
+recursive-include src/prepayguard/resources *.yaml

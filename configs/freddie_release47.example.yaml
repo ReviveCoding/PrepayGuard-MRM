@@ -1,0 +1,35 @@
+# Copy this file and reconcile every source field with the official July 2026
+# Release 47 File Headers before running. This example intentionally fails closed
+# if a required mapping or event code is absent.
+delimiter: "|"
+has_header: true
+
+origination_columns:
+  loan_id: "Loan Sequence Number"
+  # The adapter derives its original-age anchor as First Payment Date minus one month.
+  origination_month: "First Payment Date"
+  original_upb: "Original UPB"
+  original_rate: "Original Interest Rate"
+  original_term: "Original Loan Term"
+  credit_score: "Credit Score"
+  original_cltv: "Original Combined Loan-to-Value"
+  original_dti: "Original Debt-to-Income Ratio"
+  loan_purpose: "Loan Purpose"
+  state: "Property State"
+
+performance_columns:
+  loan_id: "Loan Sequence Number"
+  report_month: "Monthly Reporting Period"
+  current_upb: "Current Actual UPB"
+  current_rate: "Current Interest Rate"
+  loan_age: "Loan Age"
+  remaining_term: "Remaining Months to Legal Maturity"
+  delinquency_status: "Current Loan Delinquency Status"
+  modification_flag: "Modification Flag"
+  zero_balance_code: "Zero Balance Code"
+
+# Illustrative only. Confirm against the applicable official user guide.
+event_codes:
+  prepay: ["01"]
+  credit: ["02", "03", "09"]
+  censor: ["15", "16", "96"]
