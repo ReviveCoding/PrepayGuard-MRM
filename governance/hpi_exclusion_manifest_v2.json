@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "candidate_rows": 8822,
+  "eligible_rows": 730,
+  "expected_8087_result": "NOT_SUPPORTED_AFTER_DETERMINISTIC_EXTRACTION",
+  "reasons": {
+    "HPI_ORIGINATION_QUARTER_UNAVAILABLE_AT_SCORING": {
+      "rows": 735,
+      "by_scoring_month": {"2019-01":8,"2019-02":191,"2019-03":231,"2019-04":248,"2019-05":17,"2019-06":17,"2019-07":17,"2019-09":1,"2019-10":2,"2019-11":1,"2019-12":1,"2020-01":1},
+      "by_origination_quarter": {"2019Q1":661,"2019Q2":68,"2019Q3":2,"2019Q4":4},
+      "by_state": {"AK":2,"AR":3,"CA":6,"CO":31,"CT":9,"DE":5,"FL":3,"GA":26,"HI":3,"IA":15,"ID":3,"IL":91,"IN":22,"KS":25,"KY":27,"MA":9,"MD":3,"ME":24,"MI":42,"MN":52,"MO":24,"MT":3,"NC":16,"ND":14,"NE":13,"NH":3,"NY":60,"OH":56,"OK":19,"OR":11,"PA":29,"TN":24,"TX":6,"VA":12,"WA":7,"WI":30,"WV":4,"WY":3}
+    },
+    "HPI_ORIGINATION_QUARTER_NOT_PRESENT_IN_SCORING_TIME_REPORT": {
+      "rows": 7357,
+      "by_origination_quarter": {"2019Q1":6699,"2019Q2":652,"2019Q3":2,"2019Q4":4},
+      "by_state": {"AK":6,"AR":10,"CA":30,"CO":230,"CT":34,"DE":34,"FL":12,"GA":221,"HI":9,"IA":5,"ID":8,"IL":930,"IN":390,"KS":302,"KY":351,"MA":75,"MD":17,"ME":362,"MI":318,"MN":263,"MO":211,"MT":7,"NC":125,"ND":76,"NE":231,"NH":13,"NY":832,"OH":714,"OK":151,"OR":73,"PA":502,"TN":288,"TX":62,"VA":133,"WA":89,"WI":141,"WV":70,"WY":32},
+      "scoring_month_range": ["2019-08","2025-08"]
+    }
+  },
+  "label_reconciliation_before_filter": {"matched_rows":8822,"label_matches":8822,"label_mismatches":0},
+  "label_reconciliation_after_report_content_filter": {"matched_rows":730,"v1_only_rows":0,"v2_only_rows":0,"label_matches":730,"label_mismatches":0,"mismatch_rate":0.0,"status":"PASS_FOR_REPORT_CONTENT_ELIGIBLE_SUBSET_NOT_PRODUCTION_QUALIFICATION"}
+}

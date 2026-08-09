@@ -1,0 +1,35 @@
+{
+  "canonical_observations": {
+    "bytes": 1425580,
+    "path": "data/processed/freddie/release47_2019Q1_matched_250_canonical.csv",
+    "sha256": "1A2B6F0A483A5B315091893F6817DC859FE49C229CFD905B0EF60B0641D90F99"
+  },
+  "date_range": {
+    "maximum_as_of_month": "2025-08",
+    "minimum_as_of_month": "2019-01"
+  },
+  "explained_label_mismatches": 0,
+  "label_counts": {
+    "0": 8636,
+    "1": 186
+  },
+  "label_matches": 8822,
+  "label_mismatches": 0,
+  "matched_rows": 8822,
+  "mismatch_examples": [],
+  "mismatch_rate": 0.0,
+  "qualified_v1": {
+    "bytes": 1883664,
+    "path": "data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv",
+    "sha256": "11E1DE23F6C489F0E5358959DA3B7AE36F228335C73C3C99DC110CAA4D34A8F8"
+  },
+  "reconciliation_method": "prepayguard.temporal.labels.build_one_month_labels and exact equality",
+  "row_key": [
+    "loan_id",
+    "as_of_month"
+  ],
+  "schema_version": "1.0",
+  "unexplained_label_mismatches": 0,
+  "v1_only_rows": 0,
+  "v2_only_rows": 0
+}

@@ -1,0 +1,261 @@
+{
+  "assessment_timestamp": "2026-08-08T23:18:38.637059Z",
+  "build_input_status": {
+    "fhfa_hpi": "BLOCKED",
+    "pmms": "QUALIFIED_POINT_IN_TIME",
+    "laus": "QUALIFIED_POINT_IN_TIME"
+  },
+  "production_v2_authorized": false,
+  "raw_directory": "data/raw/macro/v2",
+  "second_pass_inventory": "governance/macro_source_inventory_v2.json",
+  "second_pass_findings": {
+    "fhfa_hpi": {
+      "candidate_rows": 8822,
+      "dependency": {"name": "pdfplumber", "version": "0.11.10", "purpose": "deterministic positioned-text extraction from official FHFA PDF reports"},
+      "eligible_rows_from_report_contents": 730,
+      "exclusion_manifest": "governance/hpi_exclusion_manifest_v2.json",
+      "extraction_evidence": "governance/fhfa_extraction_validation_v2.json",
+      "finding": "All 28 reports expose current-quarter state seasonally adjusted purchase-only appreciation tables. None exposes a historical seasonally adjusted state index panel. The early reports' historical state index appendix is explicitly not seasonally adjusted; later reports omit the historical state panel. Therefore the scoring-time report cannot supply an origination-quarter index for 7,357 additional rows beyond the 735 rows whose origination quarter had not yet been released.",
+      "historical_sa_panel_available": false,
+      "required_quarters": "2018Q3 through 2025Q2",
+      "status": "BLOCKED"
+      ,"alfred_catalog_discovery": "governance/fhfa_alfred_series_discovery_v2.json"
+      ,"alfred_catalog_finding": "The complete official FHFA House Price Index release (FRED release 171) contains 2,928 series. Its only 10 quarterly purchase-only seasonally adjusted series are the United States and nine Census Divisions. No state-level series satisfies the contract. All 38 nearest state series are all-transactions and not seasonally adjusted and were rejected before observation retrieval."
+      ,"contract_change_required_to_use_available_alfred_state_series": "Explicit authorization to replace state purchase-only seasonally adjusted HPI with state all-transactions not-seasonally-adjusted HPI; this would be a material methodology change and was not applied."
+      ,"missing_exact_coverage": {"states":["AK","AR","CA","CO","CT","DE","FL","GA","HI","IA","ID","IL","IN","KS","KY","MA","MD","ME","MI","MN","MO","MT","NC","ND","NE","NH","NY","OH","OK","OR","PA","TN","TX","VA","WA","WI","WV","WY"],"origination_quarters":["2019Q1","2019Q2","2019Q3","2019Q4"],"scoring_quarters":"2019Q1 through 2025Q3","scoring_vintage_interval":"2019-01-31 through 2025-08-31"}
+    },
+    "laus": {
+      "alfred_fallback": "COMPLETED",
+      "direct_download_result": "HTTP 403 for correct archived HTML, TXT, and PDF URLs",
+      "finding": "Official ALFRED series NJUR and NYUR are monthly seasonally adjusted state unemployment rates from BLS release 112. Output-type 1 real-time observations cover all 80 required reference months from 2018-12 through 2025-07. Each initial realtime_start exactly matches the corresponding BLS archive release date; all revisions and non-overlapping real-time intervals are preserved.",
+      "required_release_count": 80,
+      "environment_setup_required": null,
+      "series": {"NJ": "NJUR", "NY": "NYUR"},
+      "source_agency": "U.S. Bureau of Labor Statistics",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "reference_month_coverage": "2018-12 through 2025-07 (80 of 80 for each series)",
+      "candidate_scoring_month_coverage": "2019-01 through 2025-08 (80 of 80 for each state)",
+      "vintage_rows": {"NJUR": 283, "NYUR": 277},
+      "initial_release_date_comparison": {"NJUR": "80 of 80 match BLS archive dates", "NYUR": "80 of 80 match BLS archive dates"},
+      "realtime_interval_gaps": {"NJUR": 0, "NYUR": 0},
+      "available_at_basis": "CONSERVATIVE_UPPER_BOUND at the following America/New_York midnight because ALFRED supplies a release date, not an intraday publication time; none of the 80 initial releases is month-end.",
+      "retrieval_ledger": "governance/alfred_retrieval_ledger_v2.json",
+      "status": "QUALIFIED_POINT_IN_TIME"
+    },
+    "pmms": {
+      "enhanced_methodology_effective_date": "2022-11-17",
+      "finding": "All 348 weekly observations from 2019-01-03 through 2025-08-28 matched the ordered, independently dated annual archive entries and rates.",
+      "wednesday_archive_date_count": 11,
+      "wednesday_archive_dates": [
+        "2019-07-03", "2019-11-27", "2020-04-15", "2020-07-08", "2020-11-25",
+        "2021-11-24", "2022-11-23", "2023-11-22", "2024-07-03", "2024-11-27",
+        "2025-06-18"
+      ],
+      "publication_date_differs_from_history_date": [
+        {"observation_date": "2020-04-16", "publication_date": "2020-04-15"},
+        {"observation_date": "2020-07-09", "publication_date": "2020-07-08"},
+        {"observation_date": "2021-11-10", "publication_date": "2021-11-11"}
+      ],
+      "status": "QUALIFIED_POINT_IN_TIME",
+      "available_at_basis": {
+        "Thursday": "OFFICIAL_EXACT_TIME",
+        "Wednesday": "CONSERVATIVE_UPPER_BOUND"
+      },
+      "wednesday_time_rule": "Conservative eligibility at next local midnight because Freddie documents the Wednesday publication date but not an exact time; no shifted Wednesday is month-end."
+    }
+  },
+  "requests": [
+    {
+      "attempt": 1,
+      "bytes": 65,
+      "name": "freddie_pmms_history.csv",
+      "outside_sandbox": false,
+      "request_parameters": {},
+      "response_sha256": "CD40DF8647715A14E57D7103022381657A18ED315B1535EA32CD501EFDBA71B7",
+      "response_status": 0,
+      "response_summary": "TLS connection could not be established",
+      "retrieval_timestamp": "2026-08-04T19:27:48.2292386Z",
+      "url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv"
+    },
+    {
+      "attempt": 2,
+      "bytes": 97243,
+      "name": "freddie_pmms_history.csv",
+      "outside_sandbox": true,
+      "request_parameters": {},
+      "response_sha256": "BAA8B57E098A90425FC6562422AAE58EC93144B3EEEAFF06E25791FBE5316B27",
+      "response_status": 200,
+      "response_summary": "OK",
+      "retrieval_timestamp": "2026-08-04T19:28:09.6508065Z",
+      "url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv"
+    },
+    {
+      "attempt": 1,
+      "bytes": 65,
+      "name": "freddie_pmms_readme.txt",
+      "outside_sandbox": false,
+      "request_parameters": {},
+      "response_sha256": "CD40DF8647715A14E57D7103022381657A18ED315B1535EA32CD501EFDBA71B7",
+      "response_status": 0,
+      "response_summary": "TLS connection could not be established",
+      "retrieval_timestamp": "2026-08-04T19:27:48.4331613Z",
+      "url": "https://www.freddiemac.com/pmms/docs/PMMS_Readme.txt"
+    },
+    {
+      "attempt": 2,
+      "bytes": 2830,
+      "name": "freddie_pmms_readme.txt",
+      "outside_sandbox": true,
+      "request_parameters": {},
+      "response_sha256": "E3D704D280CC98ED2836D48F4520E785B950AA71C0AE4AC1FA1FDEF1EF92AEDB",
+      "response_status": 200,
+      "response_summary": "OK",
+      "retrieval_timestamp": "2026-08-04T19:28:09.9555530Z",
+      "url": "https://www.freddiemac.com/pmms/docs/PMMS_Readme.txt"
+    },
+    {
+      "attempt": 1,
+      "bytes": 65,
+      "name": "bls_laus_archive_index.html",
+      "outside_sandbox": false,
+      "request_parameters": {},
+      "response_sha256": "CD40DF8647715A14E57D7103022381657A18ED315B1535EA32CD501EFDBA71B7",
+      "response_status": 0,
+      "response_summary": "TLS connection could not be established",
+      "retrieval_timestamp": "2026-08-04T19:27:48.4627500Z",
+      "url": "https://www.bls.gov/bls/news-release/laus.htm"
+    },
+    {
+      "attempt": 2,
+      "bytes": 64,
+      "name": "bls_laus_archive_index.html",
+      "outside_sandbox": true,
+      "request_parameters": {},
+      "response_sha256": "136EC185A73F6561E71A6FEDFC21E876A8FFE27A002819C6EB8B60AEAB9130F2",
+      "response_status": 403,
+      "response_summary": "Forbidden",
+      "retrieval_timestamp": "2026-08-04T19:28:10.2731933Z",
+      "url": "https://www.bls.gov/bls/news-release/laus.htm"
+    },
+    {
+      "attempt": 1,
+      "bytes": 65,
+      "name": "bls_laus_201901_release.html",
+      "outside_sandbox": false,
+      "request_parameters": {},
+      "response_sha256": "CD40DF8647715A14E57D7103022381657A18ED315B1535EA32CD501EFDBA71B7",
+      "response_status": 0,
+      "response_summary": "TLS connection could not be established",
+      "retrieval_timestamp": "2026-08-04T19:27:48.5467693Z",
+      "url": "https://www.bls.gov/news.release/archives/laus_03152019.htm"
+    },
+    {
+      "attempt": 2,
+      "bytes": 64,
+      "name": "bls_laus_201901_release.html",
+      "outside_sandbox": true,
+      "request_parameters": {},
+      "response_sha256": "136EC185A73F6561E71A6FEDFC21E876A8FFE27A002819C6EB8B60AEAB9130F2",
+      "response_status": 403,
+      "response_summary": "Forbidden",
+      "retrieval_timestamp": "2026-08-04T19:28:10.5307287Z",
+      "url": "https://www.bls.gov/news.release/archives/laus_03152019.htm"
+    },
+    {
+      "attempt": 1,
+      "bytes": 65,
+      "name": "fhfa_hpi_po_state_current.txt",
+      "outside_sandbox": false,
+      "request_parameters": {},
+      "response_sha256": "CD40DF8647715A14E57D7103022381657A18ED315B1535EA32CD501EFDBA71B7",
+      "response_status": 0,
+      "response_summary": "TLS connection could not be established",
+      "retrieval_timestamp": "2026-08-04T19:27:48.5869592Z",
+      "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_po_state.txt"
+    },
+    {
+      "attempt": 2,
+      "bytes": 270371,
+      "name": "fhfa_hpi_po_state_current.txt",
+      "outside_sandbox": true,
+      "request_parameters": {},
+      "response_sha256": "BD58272BD8EFD3EB915DE89D4161CC7A41330950EBAB47E9A70AA1DA7B221808",
+      "response_status": 200,
+      "response_summary": "OK; current revised snapshot, not a historical vintage corpus",
+      "retrieval_timestamp": "2026-08-04T19:28:10.6562254Z",
+      "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_po_state.txt"
+    },
+    {
+      "attempt": 1,
+      "bytes": 65,
+      "name": "fhfa_hpi_2024q4_report.pdf",
+      "outside_sandbox": false,
+      "request_parameters": {},
+      "response_sha256": "CD40DF8647715A14E57D7103022381657A18ED315B1535EA32CD501EFDBA71B7",
+      "response_status": 0,
+      "response_summary": "TLS connection could not be established",
+      "retrieval_timestamp": "2026-08-04T19:27:48.8268694Z",
+      "url": "https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2024q4"
+    },
+    {
+      "attempt": 2,
+      "bytes": 1359502,
+      "name": "fhfa_hpi_2024q4_report.pdf",
+      "outside_sandbox": true,
+      "request_parameters": {},
+      "response_sha256": "B1768C6A1E137D234E875C9FEECFE273970D6A8C5D43CD72285494C24D5B06A9",
+      "response_status": 200,
+      "response_summary": "OK; archived report does not provide the required complete state index vintage snapshots",
+      "retrieval_timestamp": "2026-08-04T19:28:11.0631508Z",
+      "url": "https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2024q4"
+    },
+    {
+      "attempt": 1,
+      "bytes": 65,
+      "name": "alfred_njur_vintagedates_no_key.json",
+      "outside_sandbox": false,
+      "request_parameters": {
+        "file_type": "json",
+        "series_id": "NJUR"
+      },
+      "response_sha256": "CD40DF8647715A14E57D7103022381657A18ED315B1535EA32CD501EFDBA71B7",
+      "response_status": 0,
+      "response_summary": "TLS connection could not be established",
+      "retrieval_timestamp": "2026-08-04T19:27:48.8617063Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=NJUR&file_type=json"
+    },
+    {
+      "attempt": 2,
+      "bytes": 66,
+      "name": "alfred_njur_vintagedates_no_key.json",
+      "outside_sandbox": true,
+      "request_parameters": {
+        "file_type": "json",
+        "series_id": "NJUR"
+      },
+      "response_sha256": "7F8884A2A6F0153412A21BC44386D6CAA539D22D299ACEDDC5E991F04D7DE2C1",
+      "response_status": 400,
+      "response_summary": "Bad Request; vintage API access requires credentials not present in the repository",
+      "retrieval_timestamp": "2026-08-04T19:28:11.3999673Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=NJUR&file_type=json"
+    },
+    {
+      "attempt": 1,
+      "bytes": 2157,
+      "name": "bls_laus_nj_2019_2020_current_api.json",
+      "outside_sandbox": true,
+      "request_parameters": {
+        "endyear": "2020",
+        "series_id": "LASST340000000000003",
+        "startyear": "2019"
+      },
+      "response_sha256": "04523D1C7E996C4745F32660B354DCF0434CE0E70AD037A323701D1A367FE36C",
+      "response_status": 200,
+      "response_summary": "REQUEST_SUCCEEDED; response has observation values but no original release or realtime fields",
+      "retrieval_timestamp": "2026-08-04T19:28:47.8952468Z",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/LASST340000000000003?startyear=2019&endyear=2020"
+    }
+  ],
+  "schema_version": "1.0"
+}

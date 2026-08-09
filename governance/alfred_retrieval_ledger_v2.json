@@ -1,0 +1,1067 @@
+{
+  "credential_handling": "FRED_API_KEY was supplied only in process memory; the value and derived properties are absent from this ledger.",
+  "request_count": 65,
+  "requests": [
+    {
+      "bytes": 1242613,
+      "name": "search_purchase_only_all.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 1000,
+        "order_by": "series_id",
+        "search_text": "Purchase Only House Price Index",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/search_purchase_only_all.json",
+      "response_sha256": "7D5BC31D902C8D643D289B95AC9E6CF982159E94DE2D24B1328053B36CBF7FCE",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:16:48.785314Z",
+      "url": "https://api.stlouisfed.org/fred/series/search",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/search?search_text=Purchase+Only+House+Price+Index&limit=1000&order_by=series_id&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 274,
+      "name": "PONHPIM226S_series_release.json",
+      "request_parameters": {
+        "file_type": "json",
+        "series_id": "PONHPIM226S"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/PONHPIM226S_series_release.json",
+      "response_sha256": "E06EAE1A610868967B4A84EFAFF1BE4578FCBAB66C641F64F0B1A1D84F840ED7",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:16:49.103430Z",
+      "url": "https://api.stlouisfed.org/fred/series/release",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/release?series_id=PONHPIM226S&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1374261,
+      "name": "release_171_series.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 1000,
+        "order_by": "series_id",
+        "release_id": 171,
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/release_171_series.json",
+      "response_sha256": "D69B5DAFC74125A5E87571F37FFF9CCBD2953619AAE514A4BBB261602C1B470D",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:16:49.742844Z",
+      "url": "https://api.stlouisfed.org/fred/release/series",
+      "url_redacted": "https://api.stlouisfed.org/fred/release/series?release_id=171&limit=1000&order_by=series_id&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1374261,
+      "name": "release_171_series_offset_0.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 1000,
+        "offset": 0,
+        "order_by": "series_id",
+        "release_id": 171,
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/release_171_series_offset_0.json",
+      "response_sha256": "D69B5DAFC74125A5E87571F37FFF9CCBD2953619AAE514A4BBB261602C1B470D",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:17:07.039458Z",
+      "url": "https://api.stlouisfed.org/fred/release/series",
+      "url_redacted": "https://api.stlouisfed.org/fred/release/series?release_id=171&limit=1000&offset=0&order_by=series_id&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1317506,
+      "name": "release_171_series_offset_1000.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 1000,
+        "offset": 1000,
+        "order_by": "series_id",
+        "release_id": 171,
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/release_171_series_offset_1000.json",
+      "response_sha256": "B3C56D78A6DE01F0C20F9957B2B51C880DC3160718BAFEC86D90989F2F21E8C1",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:17:07.651378Z",
+      "url": "https://api.stlouisfed.org/fred/release/series",
+      "url_redacted": "https://api.stlouisfed.org/fred/release/series?release_id=171&limit=1000&offset=1000&order_by=series_id&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1202398,
+      "name": "release_171_series_offset_2000.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 1000,
+        "offset": 2000,
+        "order_by": "series_id",
+        "release_id": 171,
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/release_171_series_offset_2000.json",
+      "response_sha256": "49417B195E774A222FFA5EA7B6D1D5DA83F9F0E6559137DAF019FABFBE098A9F",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:17:08.824232Z",
+      "url": "https://api.stlouisfed.org/fred/release/series",
+      "url_redacted": "https://api.stlouisfed.org/fred/release/series?release_id=171&limit=1000&offset=2000&order_by=series_id&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 836249,
+      "name": "search_purchase_only_all_offset_1000.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 1000,
+        "offset": 1000,
+        "order_by": "series_id",
+        "search_text": "Purchase Only House Price Index",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/search_purchase_only_all_offset_1000.json",
+      "response_sha256": "6FE90B6E7E61AD330AAC6F65F1A582205875881D0306CB1CBB15AB2C8F7633B0",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:17:09.459319Z",
+      "url": "https://api.stlouisfed.org/fred/series/search",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/search?search_text=Purchase+Only+House+Price+Index&limit=1000&offset=1000&order_by=series_id&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 206,
+      "name": "search_probe_1.json",
+      "request_parameters": {
+        "file_type": "json",
+        "filter_value": "Quarterly",
+        "filter_variable": "frequency",
+        "limit": 100,
+        "order_by": "search_rank",
+        "search_text": "Alabama purchase only house price index",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/search_probe_1.json",
+      "response_sha256": "0DEB9A0B60F414929D96DFAB0E495A11B1F904C863954BFC6DD611EF8EFA12BB",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:16:26.484276Z",
+      "url": "https://api.stlouisfed.org/fred/series/search",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/search?search_text=Alabama+purchase+only+house+price+index&limit=100&order_by=search_rank&sort_order=asc&filter_variable=frequency&filter_value=Quarterly&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 206,
+      "name": "search_probe_2.json",
+      "request_parameters": {
+        "file_type": "json",
+        "filter_value": "Quarterly",
+        "filter_variable": "frequency",
+        "limit": 100,
+        "order_by": "search_rank",
+        "search_text": "New York purchase only house price index",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/search_probe_2.json",
+      "response_sha256": "0DEB9A0B60F414929D96DFAB0E495A11B1F904C863954BFC6DD611EF8EFA12BB",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:16:26.848685Z",
+      "url": "https://api.stlouisfed.org/fred/series/search",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/search?search_text=New+York+purchase+only+house+price+index&limit=100&order_by=search_rank&sort_order=asc&filter_variable=frequency&filter_value=Quarterly&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 12616,
+      "name": "search_probe_3.json",
+      "request_parameters": {
+        "file_type": "json",
+        "filter_value": "Quarterly",
+        "filter_variable": "frequency",
+        "limit": 100,
+        "order_by": "search_rank",
+        "search_text": "FHFA state purchase-only seasonally adjusted",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/search_probe_3.json",
+      "response_sha256": "747F5E8E78AEB5DA4AF360328F3F26CCA7E29A71FB90DDC69A9EB92F5CFB1945",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:16:27.254484Z",
+      "url": "https://api.stlouisfed.org/fred/series/search",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/search?search_text=FHFA+state+purchase-only+seasonally+adjusted&limit=100&order_by=search_rank&sort_order=asc&filter_variable=frequency&filter_value=Quarterly&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 217,
+      "name": "release_171_sources.json",
+      "request_parameters": {
+        "file_type": "json",
+        "release_id": 171
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/release_171_sources.json",
+      "response_sha256": "396E16B6D7F289644E7181A8E6D6B54145856869660F3A31BDE676992F695C3B",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:25.196915Z",
+      "url": "https://api.stlouisfed.org/fred/release/sources",
+      "url_redacted": "https://api.stlouisfed.org/fred/release/sources?release_id=171&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "AKSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "AKSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/AKSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:25.480880Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=AKSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "ARSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "ARSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/ARSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:25.846441Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=ARSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "CASTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "CASTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/CASTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:26.176792Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=CASTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "COSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "COSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/COSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:26.481059Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=COSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "CTSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "CTSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/CTSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:26.766655Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=CTSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "DESTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "DESTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/DESTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:27.051797Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=DESTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "FLSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "FLSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/FLSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:27.357072Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=FLSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "GASTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "GASTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/GASTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:27.670831Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=GASTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "HISTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "HISTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/HISTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:27.980920Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=HISTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "IASTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "IASTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/IASTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:28.366202Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=IASTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "IDSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "IDSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/IDSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:28.691705Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=IDSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "ILSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "ILSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/ILSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:29.046096Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=ILSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "INSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "INSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/INSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:29.381006Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=INSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "KSSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "KSSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/KSSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:29.780694Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=KSSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "KYSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "KYSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/KYSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:30.106386Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=KYSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "MASTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "MASTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/MASTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:30.449401Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=MASTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "MDSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "MDSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/MDSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:30.801593Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=MDSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "MESTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "MESTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/MESTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:31.112916Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=MESTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "MISTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "MISTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/MISTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:31.426046Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=MISTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "MNSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "MNSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/MNSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:31.931746Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=MNSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "MOSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "MOSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/MOSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:32.236773Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=MOSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "MTSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "MTSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/MTSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:32.571438Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=MTSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "NCSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "NCSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/NCSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:32.907309Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=NCSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "NDSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "NDSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/NDSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:33.266420Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=NDSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "NESTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "NESTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/NESTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:33.606494Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=NESTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "NHSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "NHSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/NHSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:33.926615Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=NHSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "NYSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "NYSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/NYSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:34.246788Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=NYSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "OHSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "OHSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/OHSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:34.631007Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=OHSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "OKSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "OKSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/OKSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:34.941755Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=OKSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "ORSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "ORSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/ORSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:35.272083Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=ORSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "PASTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "PASTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/PASTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:35.881949Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=PASTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "TNSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "TNSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/TNSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:36.251695Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=TNSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "TXSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "TXSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/TXSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:36.617240Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=TXSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "VASTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "VASTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/VASTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:36.981731Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=VASTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "WASTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "WASTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/WASTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:37.322301Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=WASTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "WISTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "WISTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/WISTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:37.700971Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=WISTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1120,
+      "name": "WVSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "WVSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/WVSTHPI_vintagedates.json",
+      "response_sha256": "D642B2ADC2522E9C8DE31006F94960876B2BF7140296A6412A48E4AB98589F88",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:38.311429Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=WVSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 1107,
+      "name": "WYSTHPI_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "WYSTHPI",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/fhfa-discovery/WYSTHPI_vintagedates.json",
+      "response_sha256": "B91013D8B6A037ACE00FB64C136A77C304117317A63EE84303D94EC273228C6C",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:18:38.637059Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=WYSTHPI&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 650,
+      "name": "NJUR_interval_shape_probe.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 100000,
+        "observation_end": "2018-12-01",
+        "observation_start": "2018-12-01",
+        "output_type": 1,
+        "realtime_end": "2026-08-08",
+        "realtime_start": "2018-01-01",
+        "series_id": "NJUR",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NJUR_interval_shape_probe.json",
+      "response_sha256": "D4A3F3D7A3040146F2BBE1950B28E5858086FB608AD39D43EB6567EC2BC080A9",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:15:25.876247Z",
+      "url": "https://api.stlouisfed.org/fred/series/observations",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/observations?series_id=NJUR&observation_start=2018-12-01&observation_end=2018-12-01&realtime_start=2018-01-01&realtime_end=2026-08-08&output_type=1&sort_order=asc&limit=100000&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 26907,
+      "name": "NJUR_observations_all_vintages_2018-12_2025-07.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 100000,
+        "observation_end": "2025-07-01",
+        "observation_start": "2018-12-01",
+        "output_type": 1,
+        "realtime_end": "2026-08-08",
+        "realtime_start": "2018-12-01",
+        "series_id": "NJUR",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NJUR_observations_all_vintages_2018-12_2025-07.json",
+      "response_sha256": "C974E9CA7E5A5ABD44C74BC0189CADAE610A1EC38213F81C4EEF736104E3E0F4",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:15:51.465211Z",
+      "url": "https://api.stlouisfed.org/fred/series/observations",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/observations?series_id=NJUR&observation_start=2018-12-01&observation_end=2025-07-01&realtime_start=2018-12-01&realtime_end=2026-08-08&output_type=1&sort_order=asc&limit=100000&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 26343,
+      "name": "NYUR_observations_all_vintages_2018-12_2025-07.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 100000,
+        "observation_end": "2025-07-01",
+        "observation_start": "2018-12-01",
+        "output_type": 1,
+        "realtime_end": "2026-08-08",
+        "realtime_start": "2018-12-01",
+        "series_id": "NYUR",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NYUR_observations_all_vintages_2018-12_2025-07.json",
+      "response_sha256": "EA99F3289EC6963BA4078C5081BAFE69499DF5D9436B2605E34D089ED85A59E7",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:15:52.087329Z",
+      "url": "https://api.stlouisfed.org/fred/series/observations",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/observations?series_id=NYUR&observation_start=2018-12-01&observation_end=2025-07-01&realtime_start=2018-12-01&realtime_end=2026-08-08&output_type=1&sort_order=asc&limit=100000&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 240,
+      "name": "NJUR_series_release.json",
+      "request_parameters": {
+        "file_type": "json",
+        "series_id": "NJUR"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NJUR_series_release.json",
+      "response_sha256": "0A0C0D1E573DA9AFF6E865DE2ADDD4EBC50BFA9A8EBFA99664F7C1AA7CCDC92B",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:15:10.256112Z",
+      "url": "https://api.stlouisfed.org/fred/series/release",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/release?series_id=NJUR&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 213,
+      "name": "NJUR_release_sources.json",
+      "request_parameters": {
+        "file_type": "json",
+        "release_id": 112
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NJUR_release_sources.json",
+      "response_sha256": "A4378EE26E5EE224CE63CEEE2EC69DA361199609C182D9CB4B9C47ABC24B9518",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:15:10.556119Z",
+      "url": "https://api.stlouisfed.org/fred/release/sources",
+      "url_redacted": "https://api.stlouisfed.org/fred/release/sources?release_id=112&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 240,
+      "name": "NYUR_series_release.json",
+      "request_parameters": {
+        "file_type": "json",
+        "series_id": "NYUR"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NYUR_series_release.json",
+      "response_sha256": "0A0C0D1E573DA9AFF6E865DE2ADDD4EBC50BFA9A8EBFA99664F7C1AA7CCDC92B",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:15:11.045273Z",
+      "url": "https://api.stlouisfed.org/fred/series/release",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/release?series_id=NYUR&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 213,
+      "name": "NYUR_release_sources.json",
+      "request_parameters": {
+        "file_type": "json",
+        "release_id": 112
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NYUR_release_sources.json",
+      "response_sha256": "A4378EE26E5EE224CE63CEEE2EC69DA361199609C182D9CB4B9C47ABC24B9518",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:15:11.340320Z",
+      "url": "https://api.stlouisfed.org/fred/release/sources",
+      "url_redacted": "https://api.stlouisfed.org/fred/release/sources?release_id=112&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 559,
+      "name": "NJUR_vintage_shape_probe.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 100000,
+        "observation_end": "2019-02-01",
+        "observation_start": "2018-12-01",
+        "output_type": 4,
+        "realtime_end": "2019-12-31",
+        "realtime_start": "2018-12-01",
+        "series_id": "NJUR",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NJUR_vintage_shape_probe.json",
+      "response_sha256": "FCBAAB99D58DA84CE06DE91007CE6667ACC805E8F13943F8EF038B8C6A5D9FCB",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:15:11.730743Z",
+      "url": "https://api.stlouisfed.org/fred/series/observations",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/observations?series_id=NJUR&observation_start=2018-12-01&observation_end=2019-02-01&realtime_start=2018-12-01&realtime_end=2019-12-31&output_type=4&sort_order=asc&limit=100000&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 77,
+      "name": "LASST340000000000003_series.json",
+      "request_parameters": {
+        "file_type": "json",
+        "series_id": "LASST340000000000003"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/LASST340000000000003_series.json",
+      "response_sha256": "FD2C44985431657C67F5D743FAA3E72BFC3C92E110C5927051068C2FF6F57CA5",
+      "response_status": 400,
+      "retrieval_timestamp": "2026-08-08T23:14:48.241914Z",
+      "url": "https://api.stlouisfed.org/fred/series",
+      "url_redacted": "https://api.stlouisfed.org/fred/series?series_id=LASST340000000000003&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 229,
+      "name": "LASST340000000000003_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "LASST340000000000003",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/LASST340000000000003_vintagedates.json",
+      "response_sha256": "E2286131FD919F96A029454C721C90FB39D700BB135A68598479CF7FEF827DBF",
+      "response_status": 400,
+      "retrieval_timestamp": "2026-08-08T23:14:48.623348Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=LASST340000000000003&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 77,
+      "name": "LASST360000000000003_series.json",
+      "request_parameters": {
+        "file_type": "json",
+        "series_id": "LASST360000000000003"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/LASST360000000000003_series.json",
+      "response_sha256": "FD2C44985431657C67F5D743FAA3E72BFC3C92E110C5927051068C2FF6F57CA5",
+      "response_status": 400,
+      "retrieval_timestamp": "2026-08-08T23:14:48.931291Z",
+      "url": "https://api.stlouisfed.org/fred/series",
+      "url_redacted": "https://api.stlouisfed.org/fred/series?series_id=LASST360000000000003&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 229,
+      "name": "LASST360000000000003_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "LASST360000000000003",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/LASST360000000000003_vintagedates.json",
+      "response_sha256": "E2286131FD919F96A029454C721C90FB39D700BB135A68598479CF7FEF827DBF",
+      "response_status": 400,
+      "retrieval_timestamp": "2026-08-08T23:14:49.250975Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=LASST360000000000003&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 462,
+      "name": "NJUR_series.json",
+      "request_parameters": {
+        "file_type": "json",
+        "series_id": "NJUR"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NJUR_series.json",
+      "response_sha256": "8B79C5B31AABBAB961788D8D26B3CC27914A1364BCD39D89BED07B2DA3E5BF22",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:14:49.541445Z",
+      "url": "https://api.stlouisfed.org/fred/series",
+      "url_redacted": "https://api.stlouisfed.org/fred/series?series_id=NJUR&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 3149,
+      "name": "NJUR_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "NJUR",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NJUR_vintagedates.json",
+      "response_sha256": "886ACCF3D88E1CECDD69F8FB08FD4B8A7BB4F8252E293EAA935D4F44528F6E69",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:14:49.881167Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=NJUR&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 460,
+      "name": "NYUR_series.json",
+      "request_parameters": {
+        "file_type": "json",
+        "series_id": "NYUR"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NYUR_series.json",
+      "response_sha256": "D3B4EE71C8528FFC43E747627495F46C2E1218C93D7C32171FEE3F33F019FC81",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:14:50.222043Z",
+      "url": "https://api.stlouisfed.org/fred/series",
+      "url_redacted": "https://api.stlouisfed.org/fred/series?series_id=NYUR&file_type=json&api_key=%5BREDACTED%5D"
+    },
+    {
+      "bytes": 3149,
+      "name": "NYUR_vintagedates.json",
+      "request_parameters": {
+        "file_type": "json",
+        "limit": 10000,
+        "series_id": "NYUR",
+        "sort_order": "asc"
+      },
+      "response_file": "data/raw/macro/v2/retrieval-20260808-alfred/NYUR_vintagedates.json",
+      "response_sha256": "886ACCF3D88E1CECDD69F8FB08FD4B8A7BB4F8252E293EAA935D4F44528F6E69",
+      "response_status": 200,
+      "retrieval_timestamp": "2026-08-08T23:14:50.607545Z",
+      "url": "https://api.stlouisfed.org/fred/series/vintagedates",
+      "url_redacted": "https://api.stlouisfed.org/fred/series/vintagedates?series_id=NYUR&limit=10000&sort_order=asc&file_type=json&api_key=%5BREDACTED%5D"
+    }
+  ],
+  "retrieval_batch": "2026-08-08 official FRED/ALFRED bounded qualification",
+  "schema_version": "1.0"
+}

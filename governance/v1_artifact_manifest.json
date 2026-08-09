@@ -1,0 +1,12 @@
+{
+  "artifact_path": "data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv",
+  "artifact_version": "v1",
+  "byte_size": 1883664,
+  "data_row_count": 8822,
+  "immutability_status": "QUALIFIED_READ_ONLY",
+  "last_write_time_utc": "2026-08-04T07:27:13.9851321Z",
+  "schema_version": "1.0",
+  "sha256": "11E1DE23F6C489F0E5358959DA3B7AE36F228335C73C3C99DC110CAA4D34A8F8",
+  "verification_method": "streaming physical-line count excluding one header row; filesystem byte size and LastWriteTimeUtc; streaming SHA-256",
+  "verification_timestamp_utc": "2026-08-04T19:14:22.0923433Z"
+}

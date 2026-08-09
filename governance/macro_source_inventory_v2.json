@@ -1,0 +1,104 @@
+{
+  "assessment_timestamp": "2026-08-08T23:18:38.637059Z",
+  "schema_version": "1.0",
+  "pmms": {
+    "history": {"url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv", "status": 200, "bytes": 97243, "retrieved_at": "2026-08-04T19:28:09.6508065Z", "sha256": "BAA8B57E098A90425FC6562422AAE58EC93144B3EEEAFF06E25791FBE5316B27"},
+    "methodology_effective_date": "2022-11-17",
+    "documents": [
+      ["https://www.freddiemac.com/pmms/pmms_archives", 89762, "2026-08-04T19:54:28.4335953Z", "E99FDD2E44D47E9EF3000C891DABE5178826F72C18FB6B629AD51BE9C72C4854"],
+      ["https://www.freddiemac.com/research/insight/20221103-freddie-macs-newly-enhanced-mortgage-rate-survey", 118059, "2026-08-04T19:54:28.7206767Z", "5CBEAA555E402D2CA6943CACEC9D58135A0068C4017382BB49EC04D9AEDED8FC"],
+      ["https://www.freddiemac.com/fmac-resources/research/pdf/20221103_freddie_macs_newly_enhanced_mortgage_rate_survey.pdf", 398131, "2026-08-04T19:54:29.2246310Z", "DCD50A8F4D57FA37F6CE85ED2AABA3029064B2D08CD180A23EEF3D5EEB53AC05"],
+      ["https://www.freddiemac.com/pmms/docs/PMMS_Publication_Calendar_2025.pdf", 93314, "2026-08-04T19:54:29.6544800Z", "F11D00AE3C8F8F0A96FC5E1B2880FCF959C2A55FD421CE45A629B00A8775D229"]
+    ],
+    "annual_archives": [
+      [2019, "https://www.freddiemac.com/pmms/pmms_archives?year=2019", 156716, "2026-08-04T19:54:30.3012993Z", "C8848E840C87E58434A49B4F2A7A04CC10BC95456B09FE3C6E55E7D4F997C911"],
+      [2020, "https://www.freddiemac.com/pmms/pmms_archives?year=2020", 158078, "2026-08-04T19:54:31.1064039Z", "984663C3590AF52048892BFD92AD510F2BD49A26FB2027C599DA0EA38C507AB1"],
+      [2021, "https://www.freddiemac.com/pmms/pmms_archives?year=2021", 156719, "2026-08-04T19:54:31.3314364Z", "6B90C00A72AB40484CBDB541D5E9B6C76953D2D35308176435F7AE0624CCFF5F"],
+      [2022, "https://www.freddiemac.com/pmms/pmms_archives?year=2022", 118915, "2026-08-04T19:54:31.5622762Z", "101A33829F4C990420106CE03951247BAB59C9CAC602C3981241C1A27F9D7FCA"],
+      [2023, "https://www.freddiemac.com/pmms/pmms_archives?year=2023", 118912, "2026-08-04T19:54:31.7940296Z", "E3BFDB8D6C40BDC3A4DBE483EF6F638E404F38E8B12B12219EE3226489866430"],
+      [2024, "https://www.freddiemac.com/pmms/pmms_archives?year=2024", 118913, "2026-08-04T19:54:32.0173430Z", "E3C2B570E7E25B9321753A7DE0FA49C98B46423603CCCDA851FE5C09D1FE6021"],
+      [2025, "https://www.freddiemac.com/pmms/pmms_archives?year=2025", 119545, "2026-08-04T19:54:32.2484138Z", "F4AC44622092C486713556963CD9AE1C4E6BD6401B477E1FCDFBCE2DE098B18B"]
+    ],
+    "response_status_for_all_listed_documents": 200
+  },
+  "laus": {
+    "archive_index": "https://www.bls.gov/bls/news-release/laus.htm",
+    "required_reference_month_to_archive_stem": [
+      ["2018-12","01182019"],["2019-01","03112019"],["2019-02","03222019"],["2019-03","04192019"],["2019-04","05172019"],["2019-05","06212019"],["2019-06","07192019"],["2019-07","08162019"],["2019-08","09202019"],["2019-09","10182019"],["2019-10","11192019"],["2019-11","12202019"],["2019-12","01242020"],
+      ["2020-01","03162020"],["2020-02","03272020"],["2020-03","04172020"],["2020-04","05222020"],["2020-05","06192020"],["2020-06","07172020"],["2020-07","08212020"],["2020-08","09182020"],["2020-09","10202020"],["2020-10","11202020"],["2020-11","12182020"],["2020-12","01262021"],
+      ["2021-01","03152021"],["2021-02","03262021"],["2021-03","04162021"],["2021-04","05212021"],["2021-05","06232021"],["2021-06","07162021"],["2021-07","08202021"],["2021-08","09172021"],["2021-09","10222021"],["2021-10","11192021"],["2021-11","12172021"],["2021-12","01252022"],
+      ["2022-01","03142022"],["2022-02","03252022"],["2022-03","04152022"],["2022-04","05202022"],["2022-05","06172022"],["2022-06","07222022"],["2022-07","08192022"],["2022-08","09162022"],["2022-09","10212022"],["2022-10","11182022"],["2022-11","12162022"],["2022-12","01242023"],
+      ["2023-01","03132023"],["2023-02","03242023"],["2023-03","04212023"],["2023-04","05192023"],["2023-05","06162023"],["2023-06","07212023"],["2023-07","08182023"],["2023-08","09192023"],["2023-09","10202023"],["2023-10","11172023"],["2023-11","12222023"],["2023-12","01232024"],
+      ["2024-01","03112024"],["2024-02","03222024"],["2024-03","04192024"],["2024-04","05172024"],["2024-05","06252024"],["2024-06","07192024"],["2024-07","08162024"],["2024-08","09202024"],["2024-09","10222024"],["2024-10","11192024"],["2024-11","12202024"],["2024-12","01282025"],
+      ["2025-01","03172025"],["2025-02","03282025"],["2025-03","04182025"],["2025-04","05212025"],["2025-05","06242025"],["2025-06","07182025"],["2025-07","08192025"]
+    ],
+    "url_template": "https://www.bls.gov/news.release/archives/laus_{stem}.{format}",
+    "correct_url_probes": [
+      ["https://www.bls.gov/news.release/archives/laus_03112019.htm",403,1325,"2026-08-04T20:12:40.9824895Z","1F236BDC3BF2E3380E893EE616DA21811AA22039C3DEC8743125BFD3E69A8279"],
+      ["https://www.bls.gov/news.release/archives/laus_03112019.txt",403,1325,"2026-08-04T20:12:41.1121021Z","C9415BA628A756F3A0BDF19B2F958DC4F9D45F8F8C3E91D8D3D63E7888D45AD6"],
+      ["https://www.bls.gov/news.release/archives/laus_03112019.pdf",403,1325,"2026-08-04T20:12:41.2849520Z","FBC69923ECD0AFC77259C5EDBF0B64046B8169F4200DA9A713B93ED69CEFC3F2"]
+    ],
+    "series": {"NJ":"LASST340000000000003","NY":"LASST360000000000003"},
+    "seasonal_adjustment": "seasonally adjusted",
+    "alfred": {
+      "attempted": true,
+      "status": "QUALIFIED_POINT_IN_TIME",
+      "series": {
+        "NJ": {"series_id":"NJUR","rows":283,"reference_months":80,"first_reference":"2018-12","last_reference":"2025-07","raw_bytes":26907,"raw_sha256":"C974E9CA7E5A5ABD44C74BC0189CADAE610A1EC38213F81C4EEF736104E3E0F4"},
+        "NY": {"series_id":"NYUR","rows":277,"reference_months":80,"first_reference":"2018-12","last_reference":"2025-07","raw_bytes":26343,"raw_sha256":"EA99F3289EC6963BA4078C5081BAFE69499DF5D9436B2605E34D089ED85A59E7"}
+      },
+      "release": {"id":112,"name":"State Employment and Unemployment"},
+      "source": {"id":22,"name":"U.S. Bureau of Labor Statistics"},
+      "initial_release_matches_bls_archive_dates": {"NJUR":80,"NYUR":80,"required":80},
+      "retrieval_ledger":"governance/alfred_retrieval_ledger_v2.json"
+    }
+  },
+  "fhfa_hpi": {
+    "methodology": "state quarterly purchase-only, seasonally adjusted",
+    "snapshots": [
+      ["2018Q3","2018-11-27","https://www.fhfa.gov/document/d/hpi/2018-q3-hpi",2072804,"2026-08-04T19:59:01.0729744Z","1FB6F5D450C0606AAF5440824E36CAB52D19CC3CEA6D508AD8BCE4318D0EC471"],
+      ["2018Q4","2019-02-26","https://www.fhfa.gov/document/d/hpi/2018-q4-hpi",1781506,"2026-08-04T19:59:01.7109788Z","C9CFB5AB9803A2E876E462DE1C3B0197C6CF66C933EECCB49B89BCF28E5A35FB"],
+      ["2019Q1","2019-05-28","https://www.fhfa.gov/document/d/hpi/2019-q1-hpi",1449596,"2026-08-04T19:59:02.0923387Z","ACB8B132195906636177C3A1FA99D38417FF2B5B1D402AB2CB5631D7C2D8932F"],
+      ["2019Q2","2019-08-27","https://www.fhfa.gov/document/d/hpi/house-price-index-report-2019q2",1863979,"2026-08-04T19:59:02.6421061Z","98638F16DDB9F5803FDF4BB4592E59DA005D367685C59B0AF6BB6D4E4E32A574"],
+      ["2019Q3","2019-11-26","https://www.fhfa.gov/document/d/hpi/house-price-index-report-q32019",1326511,"2026-08-04T19:59:03.1936518Z","9D9997353E8B2F9B9BC8CB36D73DB88D0F531E6DD7DDF070EF194F1D2E3D25D7"],
+      ["2019Q4","2020-02-25","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2019-q4-december",1847034,"2026-08-04T19:59:03.8309443Z","5FE6AAD7374DDE9C375F770B9117EE03A9D98DEDC21DAF47B9AD448699C2EB8B"],
+      ["2020Q1","2020-05-26","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2020q1",966489,"2026-08-04T19:59:04.3663745Z","9565E868A87DF7B80859A62CC1EA3541B1535592D89E1AAC1B4982440BE5D3C0"],
+      ["2020Q2","2020-08-25","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2020-q2",931479,"2026-08-04T19:59:04.8915191Z","4AED75156E94C73475E89BA3FDF735D41E4E0F225A2954E9B811E7BC4E7C25FD"],
+      ["2020Q3","2020-11-24","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2020-q3",1069932,"2026-08-04T19:59:05.3563921Z","0C492085BC19F0278AF8EABD47A6402EBD152782D910B95788ABF5EDE0C62991"],
+      ["2020Q4","2021-02-23","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2020-q4",1123553,"2026-08-04T19:59:05.8088658Z","B2B38B54003116F06C6C3494B0D965449F593171DE749AEEB96E4CC1AC8FD1BE"],
+      ["2021Q1","2021-05-25","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2021-q1",1987689,"2026-08-04T19:59:06.3985085Z","875BF29BE41A794CA766BE64EE5D66FF61E740D98017E2FCD6385632FE40B21F"],
+      ["2021Q2","2021-08-31","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2021-q2",2092462,"2026-08-04T19:59:06.9625648Z","855E56FFC81C60CEBC6A286AFEA10854AA1C010817B5748172CC49BD6F19A0FC"],
+      ["2021Q3","2021-11-30","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2021-q3",2085329,"2026-08-04T19:59:07.5520345Z","73AC5AA0CB090A859C96B924E86A98C91EFBD3A564C5F491A66711F81160BD65"],
+      ["2021Q4","2022-02-22","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-hpi-2021-q4",2308601,"2026-08-04T19:59:08.2156388Z","F6526A68799EF42B46D6529EA102745CD01FF3D61D41DEE0BF19773F5655113C"],
+      ["2022Q1","2022-05-31","https://www.fhfa.gov/document/d/hpi/download-fhfa-house-price-index-report-2022-q1",2866784,"2026-08-04T19:59:08.8729652Z","D52A502C7433D07563B5E56BE8A54442D6E6E9C99D019453718C0AB33F4941FD"],
+      ["2022Q2","2022-08-30","https://www.fhfa.gov/document/d/hpi/hpi_2022q2",2054929,"2026-08-04T19:59:09.5007749Z","8AF44418CEED9C7A3C72932614E18ED744BB4A62BBDB21E719CA9132351C1FB7"],
+      ["2022Q3","2022-11-29","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2022-q3",2096878,"2026-08-04T19:59:10.0958460Z","5ACD17D93BC36C0513FAD723D5C0769568B52E8B23710C4FF302B5DBC660425D"],
+      ["2022Q4","2023-02-28","https://www.fhfa.gov/document/d/hpi/hpi_2022q4.pdf",1855269,"2026-08-04T19:59:10.7643395Z","559352571E8BCA1731C965EDE463FF336F3E1D95E0C4CA241905F839552F47A3"],
+      ["2023Q1","2023-05-30","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2023q1",3104269,"2026-08-04T19:59:11.5110065Z","801AD65FC0F141032CCEB005C6B18CA3549ECA95845D37D3881AD894C5BFE14A"],
+      ["2023Q2","2023-08-29","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2023q2",2085127,"2026-08-04T19:59:12.0882212Z","4F5E4BDB8FEE363BBBBE9646CEDA2B14D3C8B1315FB091410189803147A4CCF1"],
+      ["2023Q3","2023-11-28","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2023q3",2547914,"2026-08-04T19:59:12.8099169Z","11CECF05CC560E9C1E3318403EBF70DA4BBD125FD77FB7F74D56C4304E3682C0"],
+      ["2023Q4","2024-02-27","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2023q4",2568597,"2026-08-04T19:59:13.5995579Z","8CD76409643BA9A6A33B940C1FEA00DF3091612FA3563C8C86A9F8724D4F772B"],
+      ["2024Q1","2024-05-28","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2024q1",2940634,"2026-08-04T19:59:14.2321656Z","4C0004887D796FFE659042516D3CBEE0FC82C9641A098B00F4ABE5DE0990C5BD"],
+      ["2024Q2","2024-08-27","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2024q2",2164662,"2026-08-04T19:59:14.8775231Z","CFEEE88D8EDD7274D8CD07036785F5EFEA2491B7F3C1059BE8BAF18276E19ADB"],
+      ["2024Q3","2024-11-26","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2024q3",4532794,"2026-08-04T19:59:15.6707876Z","75A53B80DE3B7D9099944994EA278F0DE30B278AB75A0A7D7DED3DB19BF2ADE6"],
+      ["2024Q4","2025-02-25","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2024q4",1359502,"2026-08-04T19:59:16.1796000Z","B1768C6A1E137D234E875C9FEECFE273970D6A8C5D43CD72285494C24D5B06A9"],
+      ["2025Q1","2025-05-27","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2025q1",2923563,"2026-08-04T19:59:16.7778943Z","003A2204FAD747057996A6233A394E8B2076DEBEFA21A3C47711C0CEC61A81D8"],
+      ["2025Q2","2025-08-26","https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2025q2",2072843,"2026-08-04T19:59:17.4152406Z","B03C0552DB78CD8C0F4B2A723336CBFC71C6499F47BD32B4E14544C387259701"]
+    ],
+    "response_status_for_all_listed_snapshots": 200,
+    "alfred_discovery": {
+      "status": "BLOCKED",
+      "official_release_id": 171,
+      "official_release_name": "House Price Index",
+      "official_source": "U.S. Federal Housing Finance Agency",
+      "catalog_series_count": 2928,
+      "quarterly_purchase_only_seasonally_adjusted_count": 10,
+      "exact_state_series_count": 0,
+      "available_exact_geographies": ["United States", "nine Census Divisions"],
+      "candidate_states_checked": 38,
+      "rejected_nearest_state_series": 38,
+      "discovery_table": "governance/fhfa_alfred_series_discovery_v2.json",
+      "retrieval_ledger": "governance/alfred_retrieval_ledger_v2.json"
+    }
+  }
+}
