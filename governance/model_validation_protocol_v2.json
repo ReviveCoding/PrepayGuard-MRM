@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "protocol_status": "FROZEN_BEFORE_FRESH_HOLDOUT_OUTCOMES",
+  "frozen_at_utc": "2026-08-09T01:43:00Z",
+  "dataset": {
+    "path": "data/processed/freddie/prepayguard_one_month_ahead_modeling_v2.csv",
+    "sha256": "A539750660A82DE5F7316445FD966A8F8A40EFE21281C6FF31A9A6D0D7D9EA28",
+    "target": "prepay_next_month",
+    "identity": ["loan_id", "as_of_month"]
+  },
+  "intended_use": {
+    "supported": "Monthly one-month-ahead prepayment probability ranking for loans in the governed 2019 origination cohort.",
+    "not_established": [
+      "generalization to newly originated loans",
+      "generalization to unseen origination cohorts",
+      "independently validated calibrated probabilities",
+      "threshold-based operational decisions",
+      "model promotion or deployment"
+    ]
+  },
+  "evidence_classification": {
+    "previous_2021_calibration": "DEVELOPMENT_EVIDENCE_NONINDEPENDENT",
+    "previous_2023_hard_test": "SENSITIVITY_EVIDENCE_ALREADY_OBSERVED",
+    "previous_2025_final_test": "SENSITIVITY_EVIDENCE_ALREADY_OBSERVED_NOT_UNTOUCHED",
+    "fresh_holdout_search": "No prior repository or governance model metrics were found for 2024 outcomes."
+  },
+  "partitions": {
+    "training": ["2019-01", "2022-12"],
+    "training_calibration_embargo": ["2023-01", "2023-01"],
+    "calibration_fit": ["2023-02", "2023-06"],
+    "calibration_fit_evaluation_embargo": ["2023-07", "2023-07"],
+    "calibration_evaluation": ["2023-08", "2023-12"],
+    "calibration_final_embargo": ["2024-01", "2024-01"],
+    "fresh_final_holdout": ["2024-02", "2024-12"]
+  },
+  "label_horizon_months": 1,
+  "loan_handling": "Longitudinal scoring of existing loans is allowed; uncertainty resamples loan IDs rather than rows. This does not test unseen-loan or unseen-cohort transportability.",
+  "model": {
+    "family": "HistGradientBoostingClassifier binary log-loss challenger",
+    "features": "prepayguard.data.schema.MODEL_FEATURES under Option D",
+    "numeric_preprocessing": "training-median imputation",
+    "categorical_preprocessing": "constant missing category plus one-hot encoding with unknown-category handling",
+    "learning_rate": 0.07,
+    "max_iter": 90,
+    "max_leaf_nodes": 23,
+    "min_samples_leaf": 30,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_seed": 1729
+  },
+  "calibration": {
+    "method": "temperature scaling",
+    "fit_partition": "calibration_fit",
+    "independent_evaluation_partition": "calibration_evaluation",
+    "fresh_final_tuning_prohibited": true
+  },
+  "metrics": [
+    "observation_count",
+    "unique_loan_count",
+    "positive_event_count",
+    "observed_rate",
+    "predicted_rate",
+    "ROC-AUC",
+    "PR-AUC",
+    "Brier score",
+    "log loss",
+    "calibration intercept",
+    "calibration slope",
+    "reliability curve"
+  ],
+  "subgroups": {
+    "loan_age_bands": ["0-3", "4-12", "13-36", "37+"],
+    "geography": "U.S. Census Division",
+    "unsupported_metrics": "Report null with reason when a subgroup lacks both target classes."
+  },
+  "uncertainty": {
+    "method": "loan-clustered bootstrap",
+    "replicates": 200,
+    "random_seed": 1729,
+    "confidence_level": 0.95
+  },
+  "threshold_policy": "UNRESOLVED_NO_OPERATIONAL_THRESHOLD_CONTRACT",
+  "selection_policy": "No model-family, feature, hyperparameter, calibration-method, or threshold selection may use calibration-evaluation or fresh-final results.",
+  "promotion": "PROHIBITED_BY_TASK",
+  "fresh_holdout_outcomes_opened": false
+}

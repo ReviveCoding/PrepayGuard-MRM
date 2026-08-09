@@ -281,6 +281,7 @@ def parse_alfred_laus_vintages(
     *,
     source_series: str,
     retrieval_timestamp: str,
+    geography: str | None = None,
 ) -> pd.DataFrame:
     """Parse ALFRED real-time LAUS intervals without promoting retrieval time to availability.
 
@@ -289,8 +290,11 @@ def parse_alfred_laus_vintages(
     conservative upper bound and is not a claim about the BLS publication time.
     """
 
-    if source_series not in _ALFRED_LAUS_SERIES:
-        raise ValueError("ALFRED LAUS source_series must be NJUR or NYUR")
+    state = (
+        _ALFRED_LAUS_SERIES.get(source_series) if geography is None else geography.strip().upper()
+    )
+    if state is None or not _STATE.fullmatch(state) or source_series != f"{state}UR":
+        raise ValueError("ALFRED LAUS requires a two-letter state and its exact <STATE>UR series")
     try:
         payload = json.loads(raw)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -303,7 +307,6 @@ def parse_alfred_laus_vintages(
     if payload.get("count") != len(observations):
         raise ValueError("ALFRED LAUS response count does not match its observations")
 
-    geography = _ALFRED_LAUS_SERIES[source_series]
     rows: list[dict[str, Any]] = []
     for observation in observations:
         date = _date(observation.get("date"), "ALFRED observation date")
@@ -321,7 +324,7 @@ def parse_alfred_laus_vintages(
                 "source_kind": SOURCE_LAUS,
                 "reference_period": date[:7],
                 "observation_date": "",
-                "geography": geography,
+                "geography": state,
                 "value": value,
                 "release_date": realtime_start,
                 "available_at": available.isoformat(),

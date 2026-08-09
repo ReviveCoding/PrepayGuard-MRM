@@ -215,14 +215,15 @@ class FreddieAdapterTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unexpected"):
                 prepare_freddie_panel(paths[0], paths[1], paths[3], paths[2])
 
-    def test_nonpositive_hpi_fails_before_panel_publication(self) -> None:
+    def test_option_d_does_not_consume_an_hpi_column(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             paths = self._write_fixture(Path(directory))
             macro = pd.read_csv(paths[2])
             macro.loc[0, "hpi"] = 0.0
             macro.to_csv(paths[2], index=False)
-            with self.assertRaisesRegex(ValueError, "HPI values must be positive"):
-                prepare_freddie_panel(paths[0], paths[1], paths[3], paths[2])
+            panel = prepare_freddie_panel(paths[0], paths[1], paths[3], paths[2])
+            self.assertNotIn("hpi", panel)
+            self.assertNotIn("estimated_current_ltv", panel)
 
     def test_official_numeric_missing_sentinels_become_missing_values(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -233,7 +234,7 @@ class FreddieAdapterTests(unittest.TestCase):
             panel = prepare_freddie_panel(paths[0], paths[1], paths[3], paths[2])
             for column in ("credit_score", "original_cltv", "original_dti"):
                 self.assertTrue(panel[column].isna().all())
-            self.assertTrue(panel["estimated_current_ltv"].isna().all())
+            self.assertNotIn("estimated_current_ltv", panel)
             self.assertEqual(validate_panel(panel).rows, 2)
 
     def test_official_high_cltv_is_not_rejected_by_an_arbitrary_cap(self) -> None:
@@ -244,7 +245,7 @@ class FreddieAdapterTests(unittest.TestCase):
             origination.to_csv(paths[0], sep="|", index=False)
             panel = prepare_freddie_panel(paths[0], paths[1], paths[3], paths[2])
             self.assertEqual(float(panel.iloc[0]["original_cltv"]), 998.0)
-            self.assertGreater(float(panel.iloc[0]["estimated_current_ltv"]), 500.0)
+            self.assertNotIn("estimated_current_ltv", panel)
 
     def test_official_servicing_gap_is_preserved(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

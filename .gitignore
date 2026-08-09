@@ -16,6 +16,7 @@ build/
 .cache/
 *.tmp
 *.temp
+tmp/
 *.log
 logs/
 

@@ -1,0 +1,1236 @@
+{
+  "calibration_status": "LIMITED",
+  "dataset_sha256": "A539750660A82DE5F7316445FD966A8F8A40EFE21281C6FF31A9A6D0D7D9EA28",
+  "evaluations": {
+    "calibration_evaluation": {
+      "bootstrap_95": {
+        "brier": {
+          "lower_95": 1.748740446318595e-05,
+          "upper_95": 0.008777721695885744,
+          "valid_replicates": 200
+        },
+        "log_loss": {
+          "lower_95": 0.0033027164294562408,
+          "upper_95": 0.05240389296890176,
+          "valid_replicates": 200
+        },
+        "observed_rate": {
+          "lower_95": 0.0,
+          "upper_95": 0.008797653958944282,
+          "valid_replicates": 200
+        },
+        "pr_auc": {
+          "lower_95": 0.007834030511811023,
+          "upper_95": 0.040391998383511825,
+          "valid_replicates": 135
+        },
+        "predicted_rate": {
+          "lower_95": 0.0031465772975458597,
+          "upper_95": 0.005467982706397247,
+          "valid_replicates": 200
+        },
+        "roc_auc": {
+          "lower_95": 0.6210982658959537,
+          "upper_95": 0.8286976472974343,
+          "valid_replicates": 135
+        }
+      },
+      "evidence_status": "INDEPENDENT_CALIBRATION_EVALUATION",
+      "metrics": {
+        "brier": 0.002893906823944763,
+        "calibration": {
+          "intercept": null,
+          "slope": null,
+          "unsupported_reason": "requires at least two observations from each target class"
+        },
+        "events": 1,
+        "log_loss": 0.01957824763263862,
+        "observed_rate": 0.002881844380403458,
+        "pr_auc": 0.010638297872340425,
+        "predicted_rate": 0.00397308504333693,
+        "reliability": [
+          {
+            "bin": 1,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0011228365528936576,
+            "rows": 35
+          },
+          {
+            "bin": 2,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0014418782041854801,
+            "rows": 37
+          },
+          {
+            "bin": 3,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0016901038273780232,
+            "rows": 32
+          },
+          {
+            "bin": 4,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0020139141485637727,
+            "rows": 36
+          },
+          {
+            "bin": 5,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.002464480707610436,
+            "rows": 36
+          },
+          {
+            "bin": 6,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.002992171171315704,
+            "rows": 34
+          },
+          {
+            "bin": 7,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0037045976590787577,
+            "rows": 33
+          },
+          {
+            "bin": 8,
+            "events": 1,
+            "observed_rate": 0.029411764705882353,
+            "predicted_rate": 0.004646354118087769,
+            "rows": 34
+          },
+          {
+            "bin": 9,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.005852919086743086,
+            "rows": 35
+          },
+          {
+            "bin": 10,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.013825498548802296,
+            "rows": 35
+          }
+        ],
+        "roc_auc": 0.7326589595375723,
+        "rows": 347,
+        "unique_loans": 70
+      },
+      "monthly": [
+        {
+          "brier": 3.250000386871761e-05,
+          "events": 0,
+          "log_loss": 0.003974357989310981,
+          "month": "2023-08",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.00395791587153055,
+          "roc_auc": null,
+          "rows": 70,
+          "unique_loans": 70
+        },
+        {
+          "brier": 0.014188231073022254,
+          "events": 1,
+          "log_loss": 0.0810416106155465,
+          "month": "2023-09",
+          "observed_rate": 0.014285714285714285,
+          "pr_auc": 0.05263157894736842,
+          "predicted_rate": 0.00376447298467852,
+          "roc_auc": 0.7391304347826086,
+          "rows": 70,
+          "unique_loans": 70
+        },
+        {
+          "brier": 3.874690545207938e-05,
+          "events": 0,
+          "log_loss": 0.003911272135890363,
+          "month": "2023-10",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.00389156488599135,
+          "roc_auc": null,
+          "rows": 69,
+          "unique_loans": 69
+        },
+        {
+          "brier": 4.5119867141505397e-05,
+          "events": 0,
+          "log_loss": 0.004238614197342292,
+          "month": "2023-11",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.004215682607580797,
+          "roc_auc": null,
+          "rows": 69,
+          "unique_loans": 69
+        },
+        {
+          "brier": 4.272007561604944e-05,
+          "events": 0,
+          "log_loss": 0.004060753176703219,
+          "month": "2023-12",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.004039032073142051,
+          "roc_auc": null,
+          "rows": 69,
+          "unique_loans": 69
+        }
+      ],
+      "subgroups": {
+        "census_division": [
+          {
+            "brier": 6.581041487591815e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "East North Central",
+            "log_loss": 0.004841237589402223,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.004807678327524308,
+            "roc_auc": null,
+            "rows": 130,
+            "unique_loans": 26
+          },
+          {
+            "brier": 1.5507407156043224e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "East South Central",
+            "log_loss": 0.0029683992788510144,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.0029606080724901007,
+            "roc_auc": null,
+            "rows": 30,
+            "unique_loans": 6
+          },
+          {
+            "brier": 2.5596010049361832e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "Middle Atlantic",
+            "log_loss": 0.0038289186098452665,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.003816034894114418,
+            "roc_auc": null,
+            "rows": 75,
+            "unique_loans": 15
+          },
+          {
+            "brier": 0.08260720424210412,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 1,
+            "group": "Mountain",
+            "log_loss": 0.45445277795203043,
+            "observed_rate": 0.08333333333333333,
+            "pr_auc": 0.14285714285714285,
+            "predicted_rate": 0.0037492171834809444,
+            "roc_auc": 0.5,
+            "rows": 12,
+            "unique_loans": 3
+          },
+          {
+            "brier": 6.772749826834534e-06,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "New England",
+            "log_loss": 0.0024250772606301753,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.002421683702287386,
+            "roc_auc": null,
+            "rows": 20,
+            "unique_loans": 4
+          },
+          {
+            "brier": 1.0713703217689714e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "Pacific",
+            "log_loss": 0.0032782313942771014,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.0032728628212364956,
+            "roc_auc": null,
+            "rows": 5,
+            "unique_loans": 1
+          },
+          {
+            "brier": 5.661806373210062e-06,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "South Atlantic",
+            "log_loss": 0.002277146623676164,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.0022743106966480898,
+            "roc_auc": null,
+            "rows": 25,
+            "unique_loans": 5
+          },
+          {
+            "brier": 3.3571683683952335e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "West North Central",
+            "log_loss": 0.0041900470243083155,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.004173128287337315,
+            "roc_auc": null,
+            "rows": 45,
+            "unique_loans": 9
+          },
+          {
+            "brier": 2.352913271942309e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "West South Central",
+            "log_loss": 0.0048526697010508315,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.004840866705277434,
+            "roc_auc": null,
+            "rows": 5,
+            "unique_loans": 1
+          }
+        ],
+        "loan_age_band": [
+          {
+            "brier": 0.002893906823944763,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 1,
+            "group": "37+",
+            "log_loss": 0.01957824763263862,
+            "observed_rate": 0.002881844380403458,
+            "pr_auc": 0.010638297872340425,
+            "predicted_rate": 0.00397308504333693,
+            "roc_auc": 0.7326589595375723,
+            "rows": 347,
+            "unique_loans": 70
+          }
+        ]
+      }
+    },
+    "calibration_fit": {
+      "bootstrap_95": {
+        "brier": {
+          "lower_95": 2.5894820080223052e-05,
+          "upper_95": 0.013535500625303126,
+          "valid_replicates": 200
+        },
+        "log_loss": {
+          "lower_95": 0.004031971428595725,
+          "upper_95": 0.07163613139194931,
+          "valid_replicates": 200
+        },
+        "observed_rate": {
+          "lower_95": 0.0,
+          "upper_95": 0.013774104683195593,
+          "valid_replicates": 200
+        },
+        "pr_auc": {
+          "lower_95": 0.002818095010742421,
+          "upper_95": 0.28035714285714264,
+          "valid_replicates": 167
+        },
+        "predicted_rate": {
+          "lower_95": 0.0039091271214785825,
+          "upper_95": 0.006507768823264459,
+          "valid_replicates": 200
+        },
+        "roc_auc": {
+          "lower_95": 0.027884615384615397,
+          "upper_95": 0.99289946811352,
+          "valid_replicates": 167
+        }
+      },
+      "evidence_status": "CALIBRATION_FIT_NOT_INDEPENDENT",
+      "metrics": {
+        "brier": 0.005443000951021975,
+        "calibration": {
+          "intercept": -1.9879943163923774,
+          "slope": 0.5874966799422747,
+          "unsupported_reason": null
+        },
+        "events": 2,
+        "log_loss": 0.03383220203592794,
+        "observed_rate": 0.005494505494505495,
+        "pr_auc": 0.05849673202614379,
+        "predicted_rate": 0.004915847379736071,
+        "reliability": [
+          {
+            "bin": 1,
+            "events": 1,
+            "observed_rate": 0.02702702702702703,
+            "predicted_rate": 0.0012676337836666628,
+            "rows": 37
+          },
+          {
+            "bin": 2,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0015988927704945364,
+            "rows": 38
+          },
+          {
+            "bin": 3,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0019562660034310657,
+            "rows": 35
+          },
+          {
+            "bin": 4,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0023097451054627776,
+            "rows": 36
+          },
+          {
+            "bin": 5,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.002900280114925415,
+            "rows": 36
+          },
+          {
+            "bin": 6,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0038585408290808913,
+            "rows": 37
+          },
+          {
+            "bin": 7,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.004603884105666929,
+            "rows": 38
+          },
+          {
+            "bin": 8,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.005444481117885182,
+            "rows": 34
+          },
+          {
+            "bin": 9,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.007718561601084996,
+            "rows": 36
+          },
+          {
+            "bin": 10,
+            "events": 1,
+            "observed_rate": 0.02702702702702703,
+            "predicted_rate": 0.017431991096132877,
+            "rows": 37
+          }
+        ],
+        "roc_auc": 0.5241712707182321,
+        "rows": 364,
+        "unique_loans": 73
+      },
+      "monthly": [
+        {
+          "brier": 8.525253642840548e-05,
+          "events": 0,
+          "log_loss": 0.005884192104679408,
+          "month": "2023-02",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.005840541126247206,
+          "roc_auc": null,
+          "rows": 73,
+          "unique_loans": 73
+        },
+        {
+          "brier": 9.715302937658685e-05,
+          "events": 0,
+          "log_loss": 0.006005777500130374,
+          "month": "2023-03",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.005955878592019205,
+          "roc_auc": null,
+          "rows": 73,
+          "unique_loans": 73
+        },
+        {
+          "brier": 4.7651194164851753e-05,
+          "events": 0,
+          "log_loss": 0.0046384581912087205,
+          "month": "2023-04",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.004614262540954844,
+          "roc_auc": null,
+          "rows": 73,
+          "unique_loans": 73
+        },
+        {
+          "brier": 0.013219019387744233,
+          "events": 1,
+          "log_loss": 0.058309892022002506,
+          "month": "2023-05",
+          "observed_rate": 0.0136986301369863,
+          "pr_auc": 0.5,
+          "predicted_rate": 0.004266117578968149,
+          "roc_auc": 0.9861111111111112,
+          "rows": 73,
+          "unique_loans": 73
+        },
+        {
+          "brier": 0.013881524824845434,
+          "events": 1,
+          "log_loss": 0.09516283603280883,
+          "month": "2023-06",
+          "observed_rate": 0.013888888888888888,
+          "pr_auc": 0.015384615384615385,
+          "predicted_rate": 0.0038883619171681035,
+          "roc_auc": 0.09859154929577463,
+          "rows": 72,
+          "unique_loans": 72
+        }
+      ],
+      "subgroups": {
+        "census_division": [
+          {
+            "brier": 0.00010664170786199001,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "East North Central",
+            "log_loss": 0.006126531313026461,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.006071731405049329,
+            "roc_auc": null,
+            "rows": 135,
+            "unique_loans": 27
+          },
+          {
+            "brier": 0.02851063137801353,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 1,
+            "group": "East South Central",
+            "log_loss": 0.19100839153074908,
+            "observed_rate": 0.02857142857142857,
+            "pr_auc": 0.04,
+            "predicted_rate": 0.003266913246043982,
+            "roc_auc": 0.32352941176470584,
+            "rows": 35,
+            "unique_loans": 7
+          },
+          {
+            "brier": 4.234095774916385e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "Middle Atlantic",
+            "log_loss": 0.004813994515484099,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.00479263857001001,
+            "roc_auc": null,
+            "rows": 75,
+            "unique_loans": 15
+          },
+          {
+            "brier": 2.5110724352789716e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "Mountain",
+            "log_loss": 0.0045318579134611976,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.004519249019864292,
+            "roc_auc": null,
+            "rows": 15,
+            "unique_loans": 3
+          },
+          {
+            "brier": 8.514880664478574e-06,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "New England",
+            "log_loss": 0.0026717119431198416,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.002667443903097653,
+            "roc_auc": null,
+            "rows": 20,
+            "unique_loans": 4
+          },
+          {
+            "brier": 2.0114668318472474e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "Pacific",
+            "log_loss": 0.0043900532291244534,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.004379963588675544,
+            "roc_auc": null,
+            "rows": 5,
+            "unique_loans": 1
+          },
+          {
+            "brier": 7.539669620214201e-06,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "South Atlantic",
+            "log_loss": 0.0025925563206044356,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.0025887784044081345,
+            "roc_auc": null,
+            "rows": 25,
+            "unique_loans": 5
+          },
+          {
+            "brier": 0.019690177241876414,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 1,
+            "group": "West North Central",
+            "log_loss": 0.08584146763433549,
+            "observed_rate": 0.02040816326530612,
+            "pr_auc": 0.3333333333333333,
+            "predicted_rate": 0.005329114495307841,
+            "roc_auc": 0.9687500000000001,
+            "rows": 49,
+            "unique_loans": 10
+          },
+          {
+            "brier": 3.066742726915875e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "West South Central",
+            "log_loss": 0.00541766515483638,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.005402269699279543,
+            "roc_auc": null,
+            "rows": 5,
+            "unique_loans": 1
+          }
+        ],
+        "loan_age_band": [
+          {
+            "brier": 0.005443000951021975,
+            "calibration": {
+              "intercept": -1.9879943163923774,
+              "slope": 0.5874966799422747,
+              "unsupported_reason": null
+            },
+            "events": 2,
+            "group": "37+",
+            "log_loss": 0.03383220203592794,
+            "observed_rate": 0.005494505494505495,
+            "pr_auc": 0.05849673202614379,
+            "predicted_rate": 0.004915847379736071,
+            "roc_auc": 0.5241712707182321,
+            "rows": 364,
+            "unique_loans": 73
+          }
+        ]
+      }
+    },
+    "fresh_final_holdout": {
+      "bootstrap_95": {
+        "brier": {
+          "lower_95": 0.0024974625912847917,
+          "upper_95": 0.012320582056041612,
+          "valid_replicates": 200
+        },
+        "log_loss": {
+          "lower_95": 0.012447293305000799,
+          "upper_95": 0.05930026068112441,
+          "valid_replicates": 200
+        },
+        "observed_rate": {
+          "lower_95": 0.0026666666666666666,
+          "upper_95": 0.012855113636363644,
+          "valid_replicates": 200
+        },
+        "pr_auc": {
+          "lower_95": 0.05253486025319553,
+          "upper_95": 1.0,
+          "valid_replicates": 200
+        },
+        "predicted_rate": {
+          "lower_95": 0.003453050405367658,
+          "upper_95": 0.006167175845157957,
+          "valid_replicates": 200
+        },
+        "roc_auc": {
+          "lower_95": 0.6292156215984431,
+          "upper_95": 1.0,
+          "valid_replicates": 200
+        }
+      },
+      "evidence_status": "FRESH_HOLDOUT_SINGLE_USE",
+      "metrics": {
+        "brier": 0.006506284197986761,
+        "calibration": {
+          "intercept": 4.850185821662665,
+          "slope": 1.9887747737738697,
+          "unsupported_reason": null
+        },
+        "events": 5,
+        "log_loss": 0.031060366708227493,
+        "observed_rate": 0.006839945280437756,
+        "pr_auc": 0.33123630672926446,
+        "predicted_rate": 0.004365548334882631,
+        "reliability": [
+          {
+            "bin": 1,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0010604650326188302,
+            "rows": 75
+          },
+          {
+            "bin": 2,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0013874803998453358,
+            "rows": 72
+          },
+          {
+            "bin": 3,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.001630811493749114,
+            "rows": 73
+          },
+          {
+            "bin": 4,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.001969990347221005,
+            "rows": 73
+          },
+          {
+            "bin": 5,
+            "events": 1,
+            "observed_rate": 0.012987012987012988,
+            "predicted_rate": 0.002394018750976928,
+            "rows": 77
+          },
+          {
+            "bin": 6,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0028877520109482665,
+            "rows": 71
+          },
+          {
+            "bin": 7,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.003697194935239041,
+            "rows": 75
+          },
+          {
+            "bin": 8,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.004628099205964448,
+            "rows": 69
+          },
+          {
+            "bin": 9,
+            "events": 0,
+            "observed_rate": 0.0,
+            "predicted_rate": 0.0067114093617813885,
+            "rows": 77
+          },
+          {
+            "bin": 10,
+            "events": 4,
+            "observed_rate": 0.057971014492753624,
+            "predicted_rate": 0.01806010158491182,
+            "rows": 69
+          }
+        ],
+        "roc_auc": 0.8752066115702479,
+        "rows": 731,
+        "unique_loans": 69
+      },
+      "monthly": [
+        {
+          "brier": 5.965607018694541e-05,
+          "events": 0,
+          "log_loss": 0.004453628885620749,
+          "month": "2024-02",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.004423210328111404,
+          "roc_auc": null,
+          "rows": 69,
+          "unique_loans": 69
+        },
+        {
+          "brier": 6.08294739792056e-05,
+          "events": 0,
+          "log_loss": 0.004468427922081065,
+          "month": "2024-03",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.0044374009336163615,
+          "roc_auc": null,
+          "rows": 69,
+          "unique_loans": 69
+        },
+        {
+          "brier": 0.02837056913201914,
+          "events": 2,
+          "log_loss": 0.14853658093740374,
+          "month": "2024-04",
+          "observed_rate": 0.028985507246376812,
+          "pr_auc": 0.18888888888888888,
+          "predicted_rate": 0.004814353486196435,
+          "roc_auc": 0.664179104477612,
+          "rows": 69,
+          "unique_loans": 69
+        },
+        {
+          "brier": 6.313429005289764e-05,
+          "events": 0,
+          "log_loss": 0.0046065211071642884,
+          "month": "2024-05",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.004574320426039543,
+          "roc_auc": null,
+          "rows": 67,
+          "unique_loans": 67
+        },
+        {
+          "brier": 0.01385996672943588,
+          "events": 1,
+          "log_loss": 0.053011904881576664,
+          "month": "2024-06",
+          "observed_rate": 0.014925373134328358,
+          "pr_auc": 0.5,
+          "predicted_rate": 0.0049225976156968875,
+          "roc_auc": 0.9848484848484849,
+          "rows": 67,
+          "unique_loans": 67
+        },
+        {
+          "brier": 0.013930193822697196,
+          "events": 1,
+          "log_loss": 0.05173133147388929,
+          "month": "2024-07",
+          "observed_rate": 0.015151515151515152,
+          "pr_auc": 1.0,
+          "predicted_rate": 0.0045246196643473876,
+          "roc_auc": 1.0,
+          "rows": 66,
+          "unique_loans": 66
+        },
+        {
+          "brier": 4.011917955975012e-05,
+          "events": 0,
+          "log_loss": 0.0039921968479129846,
+          "month": "2024-08",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.003971814005253301,
+          "roc_auc": null,
+          "rows": 65,
+          "unique_loans": 65
+        },
+        {
+          "brier": 4.797796772997312e-05,
+          "events": 0,
+          "log_loss": 0.0043349548067012885,
+          "month": "2024-09",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.004310537686103632,
+          "roc_auc": null,
+          "rows": 65,
+          "unique_loans": 65
+        },
+        {
+          "brier": 4.176714269421197e-05,
+          "events": 0,
+          "log_loss": 0.004107205482189097,
+          "month": "2024-10",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.004085990526840321,
+          "roc_auc": null,
+          "rows": 65,
+          "unique_loans": 65
+        },
+        {
+          "brier": 0.014276804089513562,
+          "events": 1,
+          "log_loss": 0.054116174467525584,
+          "month": "2024-11",
+          "observed_rate": 0.015384615384615385,
+          "pr_auc": 1.0,
+          "predicted_rate": 0.0041470913347104645,
+          "roc_auc": 1.0,
+          "rows": 65,
+          "unique_loans": 65
+        },
+        {
+          "brier": 2.4015168756821112e-05,
+          "events": 0,
+          "log_loss": 0.0037499232265359307,
+          "month": "2024-12",
+          "observed_rate": 0.0,
+          "pr_auc": null,
+          "predicted_rate": 0.0037378387126588038,
+          "roc_auc": null,
+          "rows": 64,
+          "unique_loans": 64
+        }
+      ],
+      "subgroups": {
+        "census_division": [
+          {
+            "brier": 0.010572215845657817,
+            "calibration": {
+              "intercept": 2.920766820882792,
+              "slope": 1.4662590120998487,
+              "unsupported_reason": null
+            },
+            "events": 3,
+            "group": "East North Central",
+            "log_loss": 0.051382645863597,
+            "observed_rate": 0.01107011070110701,
+            "pr_auc": 0.10776723276723275,
+            "predicted_rate": 0.005021688580177324,
+            "roc_auc": 0.7587064676616916,
+            "rows": 271,
+            "unique_loans": 26
+          },
+          {
+            "brier": 1.576299792251054e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "East South Central",
+            "log_loss": 0.0028425983592899762,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.0028346756547842004,
+            "roc_auc": null,
+            "rows": 66,
+            "unique_loans": 6
+          },
+          {
+            "brier": 0.006125124072297117,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 1,
+            "group": "Middle Atlantic",
+            "log_loss": 0.028251528272780456,
+            "observed_rate": 0.006369426751592357,
+            "pr_auc": 1.0,
+            "predicted_rate": 0.003860605879823083,
+            "roc_auc": 1.0,
+            "rows": 157,
+            "unique_loans": 15
+          },
+          {
+            "brier": 1.9574678056459653e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "Mountain",
+            "log_loss": 0.0038278588919879756,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.003818031833053121,
+            "roc_auc": null,
+            "rows": 22,
+            "unique_loans": 2
+          },
+          {
+            "brier": 7.463836936638521e-06,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "New England",
+            "log_loss": 0.002531438450269263,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.0025276981169583663,
+            "roc_auc": null,
+            "rows": 44,
+            "unique_loans": 4
+          },
+          {
+            "brier": 1.2343566490784744e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "Pacific",
+            "log_loss": 0.003516240654027282,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.0035100543343824344,
+            "roc_auc": null,
+            "rows": 11,
+            "unique_loans": 1
+          },
+          {
+            "brier": 8.781832094992006e-06,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "South Atlantic",
+            "log_loss": 0.002697723557953301,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.002693319907954305,
+            "roc_auc": null,
+            "rows": 55,
+            "unique_loans": 5
+          },
+          {
+            "brier": 0.009857561768140712,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 1,
+            "group": "West North Central",
+            "log_loss": 0.03949889855908793,
+            "observed_rate": 0.010638297872340425,
+            "pr_auc": 1.0,
+            "predicted_rate": 0.006314552716131124,
+            "roc_auc": 1.0,
+            "rows": 94,
+            "unique_loans": 9
+          },
+          {
+            "brier": 3.179812701968965e-05,
+            "calibration": {
+              "intercept": null,
+              "slope": null,
+              "unsupported_reason": "requires at least two observations from each target class"
+            },
+            "events": 0,
+            "group": "West South Central",
+            "log_loss": 0.005616682660751102,
+            "observed_rate": 0.0,
+            "pr_auc": null,
+            "predicted_rate": 0.005600722347073729,
+            "roc_auc": null,
+            "rows": 11,
+            "unique_loans": 1
+          }
+        ],
+        "loan_age_band": [
+          {
+            "brier": 0.006506284197986761,
+            "calibration": {
+              "intercept": 4.850185821662665,
+              "slope": 1.9887747737738697,
+              "unsupported_reason": null
+            },
+            "events": 5,
+            "group": "37+",
+            "log_loss": 0.031060366708227493,
+            "observed_rate": 0.006839945280437756,
+            "pr_auc": 0.33123630672926446,
+            "predicted_rate": 0.004365548334882631,
+            "roc_auc": 0.8752066115702479,
+            "rows": 731,
+            "unique_loans": 69
+          }
+        ]
+      }
+    }
+  },
+  "features": [
+    "current_upb",
+    "original_upb",
+    "current_rate",
+    "original_rate",
+    "market_rate",
+    "loan_age",
+    "remaining_term",
+    "original_term",
+    "credit_score",
+    "original_cltv",
+    "original_dti",
+    "refi_incentive",
+    "positive_incentive_12m",
+    "market_rate_change_12m",
+    "unemployment_rate",
+    "modification_flag",
+    "delinquency_status",
+    "loan_purpose",
+    "state",
+    "rate_regime"
+  ],
+  "fresh_holdout_outcomes_opened": true,
+  "fresh_holdout_status": "LIMITED",
+  "model_family": {
+    "categorical_preprocessing": "constant missing category plus one-hot encoding with unknown-category handling",
+    "early_stopping": false,
+    "family": "HistGradientBoostingClassifier binary log-loss challenger",
+    "features": "prepayguard.data.schema.MODEL_FEATURES under Option D",
+    "l2_regularization": 1.0,
+    "learning_rate": 0.07,
+    "max_iter": 90,
+    "max_leaf_nodes": 23,
+    "min_samples_leaf": 30,
+    "numeric_preprocessing": "training-median imputation",
+    "random_seed": 1729
+  },
+  "partition_counts": {
+    "calibration_evaluation": {
+      "events": 1,
+      "loans": 70,
+      "rows": 347
+    },
+    "calibration_fit": {
+      "events": 2,
+      "loans": 73,
+      "rows": 364
+    },
+    "fresh_final_holdout": {
+      "events": 5,
+      "loans": 69,
+      "rows": 731
+    },
+    "training": {
+      "events": 176,
+      "loans": 250,
+      "rows": 6659
+    }
+  },
+  "promotion_blockers": [
+    "fresh final holdout has fewer than 30 positive events",
+    "fresh final holdout contains no loan-age 0 to 12 observations",
+    "only one 2019 origination cohort is governed locally",
+    "no operational threshold policy exists",
+    "model promotion and deployment are outside this execution authority"
+  ],
+  "promotion_status": "NOT_EXECUTED_BLOCKED",
+  "protocol_path": "governance/model_validation_protocol_v2.json",
+  "protocol_sha256": "669E8D529EC6FE399F41286CC59252F5AB520BBEC3E4B39B72F9A8960784DE12",
+  "schema_version": "1.0",
+  "temperature": 0.9895472607783394,
+  "threshold_metrics": {
+    "reason": "No governed operational threshold policy exists.",
+    "status": "UNSUPPORTED"
+  }
+}

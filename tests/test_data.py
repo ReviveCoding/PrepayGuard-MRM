@@ -28,13 +28,13 @@ class DataTests(unittest.TestCase):
         for column, decimals in (
             ("original_upb", 2),
             ("current_upb", 2),
-            ("estimated_current_ltv", 6),
         ):
             values = self.panel[column].astype(float)
             self.assertTrue(
                 all(value == round(value, decimals) for value in values),
                 msg=f"{column} is not quantized to {decimals} decimals",
             )
+        self.assertNotIn("estimated_current_ltv", self.panel)
 
     def test_point_in_time_rolling_feature_uses_only_history(self) -> None:
         frame = self.panel.loc[self.panel["loan_id"] == self.panel["loan_id"].iloc[0]].copy()

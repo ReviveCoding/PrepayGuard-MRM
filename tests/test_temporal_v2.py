@@ -551,12 +551,36 @@ New York 200 190 10 5.0 202 193 9 4.5
 
     def test_alfred_laus_rejects_wrong_series_and_non_interval_output(self) -> None:
         raw = json.dumps({"output_type": 4, "count": 1, "observations": [{}]}).encode()
-        with self.assertRaisesRegex(ValueError, "NJUR or NYUR"):
+        with self.assertRaisesRegex(ValueError, "exact <STATE>UR series"):
             parse_alfred_laus_vintages(
                 raw, source_series="LASST340000000000003", retrieval_timestamp=RETRIEVED
             )
         with self.assertRaisesRegex(ValueError, "output_type=1"):
             parse_alfred_laus_vintages(raw, source_series="NYUR", retrieval_timestamp=RETRIEVED)
+
+    def test_alfred_laus_supports_verified_state_series(self) -> None:
+        raw = json.dumps(
+            {
+                "output_type": 1,
+                "count": 1,
+                "observations": [
+                    {
+                        "realtime_start": "2019-01-18",
+                        "realtime_end": "2020-03-15",
+                        "date": "2018-12-01",
+                        "value": "4.1",
+                    }
+                ],
+            }
+        ).encode()
+        parsed = parse_alfred_laus_vintages(
+            raw,
+            source_series="IAUR",
+            geography="IA",
+            retrieval_timestamp=RETRIEVED,
+        )
+        self.assertEqual(parsed.iloc[0]["geography"], "IA")
+        self.assertEqual(parsed.iloc[0]["source_series"], "IAUR")
 
     def test_fhfa_pdf_current_state_extraction_is_explicitly_not_historical_panel(self) -> None:
         class Page:
@@ -669,8 +693,9 @@ class V2BuildTests(unittest.TestCase):
         self.assertEqual(len(artifact), 3)
         self.assertEqual(float(artifact.iloc[0]["market_rate"]), 3.5)
         self.assertNotEqual(float(artifact.iloc[0]["market_rate"]), 999.0)
-        self.assertAlmostEqual(float(artifact.iloc[0]["estimated_property_value"]), 250000.0)
-        self.assertAlmostEqual(float(artifact.iloc[0]["estimated_current_ltv"]), 80.0)
+        self.assertNotIn("hpi", artifact)
+        self.assertNotIn("estimated_property_value", artifact)
+        self.assertNotIn("estimated_current_ltv", artifact)
         self.assertAlmostEqual(float(artifact.iloc[1]["positive_incentive_12m"]), 0.5)
         self.assertEqual(artifact.iloc[0]["incentive_band"], "0-0.75")
         self.assertEqual(len(frames.lineage), len(artifact))
@@ -693,7 +718,7 @@ class V2BuildTests(unittest.TestCase):
         frames = build_v2_frames(
             _observations(), _provenance(), loan_source_sha256=LOAN_SOURCE_HASH
         )
-        qualification = {"pmms": True, "laus": False, "hpi": False}
+        qualification = {"pmms": True, "laus": False}
         first = serialize_v2_bundle(frames, source_qualification=qualification)
         second = serialize_v2_bundle(frames, source_qualification=qualification)
         self.assertEqual(first, second)
@@ -702,7 +727,7 @@ class V2BuildTests(unittest.TestCase):
         self.assertEqual(manifest["row_count"], 3)
         with (
             tempfile.TemporaryDirectory() as directory,
-            self.assertRaisesRegex(ValueError, "qualified PMMS, LAUS, and HPI"),
+            self.assertRaisesRegex(ValueError, "qualified PMMS and LAUS"),
         ):
             write_v2_bundle(
                 frames,
@@ -715,11 +740,12 @@ class V2BuildTests(unittest.TestCase):
         frames = build_v2_frames(
             _observations(), _provenance(), loan_source_sha256=LOAN_SOURCE_HASH
         )
-        bundle = serialize_v2_bundle(
-            frames, source_qualification={"pmms": True, "laus": True, "hpi": True}
-        )
+        bundle = serialize_v2_bundle(frames, source_qualification={"pmms": True, "laus": True})
         self.assertIn(V2_ARTIFACT_NAME, bundle)
         self.assertNotIn("prepayguard_one_month_ahead_modeling_v1.csv", bundle)
+        manifest = json.loads(bundle[V2_MANIFEST_NAME])
+        self.assertTrue(manifest["production_qualified"])
+        self.assertFalse(manifest["option_d"]["hpi_production_dependency"])
 
 
 class QualifiedV1ImmutabilityTests(unittest.TestCase):
@@ -742,11 +768,15 @@ class QualifiedV1ImmutabilityTests(unittest.TestCase):
 
     def test_source_assessment_fails_closed_and_records_every_response(self) -> None:
         assessment = json.loads((ROOT / "governance/macro_source_assessment_v2.json").read_bytes())
-        self.assertFalse(assessment["production_v2_authorized"])
-        self.assertEqual(set(assessment["build_input_status"]), {"pmms", "laus", "fhfa_hpi"})
+        self.assertTrue(assessment["production_v2_authorized"])
+        self.assertEqual(assessment["production_contract"], "OPTION_D_NO_HPI")
+        self.assertEqual(set(assessment["build_input_status"]), {"pmms", "laus"})
         self.assertEqual(assessment["build_input_status"]["pmms"], "QUALIFIED_POINT_IN_TIME")
         self.assertEqual(assessment["build_input_status"]["laus"], "QUALIFIED_POINT_IN_TIME")
-        self.assertEqual(assessment["build_input_status"]["fhfa_hpi"], "BLOCKED")
+        self.assertEqual(
+            assessment["rejected_component_status"]["fhfa_hpi"],
+            "BLOCKED_AND_REMOVED_FROM_PRODUCTION",
+        )
         self.assertGreaterEqual(len(assessment["requests"]), 1)
         for request in assessment["requests"]:
             self.assertIn("response_status", request)
@@ -801,6 +831,62 @@ class QualifiedV1ImmutabilityTests(unittest.TestCase):
         self.assertEqual(exclusions["eligible_rows"], 730)
         self.assertEqual(exclusions["reasons"][HPI_UNAVAILABLE_AT_SCORING]["rows"], 735)
         self.assertEqual(exclusions["reasons"][HPI_NOT_IN_SCORING_REPORT]["rows"], 7357)
+
+        laus = json.loads((ROOT / "governance/laus_acquisition_v2.json").read_bytes())
+        self.assertEqual(laus["qualification_status"], "QUALIFIED_POINT_IN_TIME")
+        self.assertEqual(laus["state_count"], 38)
+        self.assertEqual(laus["candidate_rows"], 8822)
+        self.assertEqual(laus["point_in_time_request_coverage"], 2076)
+        self.assertEqual(laus["request_count"], len(laus["requests"]))
+        for request in laus["requests"]:
+            self.assertNotIn("api_key", request["request_parameters"])
+            self.assertIn("api_key=%5BREDACTED%5D", request["url_redacted"])
+            self.assertRegex(request["response_sha256"], r"^[0-9A-F]{64}$")
+
+        decision = json.loads((ROOT / "governance/option_d_decision_v2.json").read_bytes())
+        self.assertEqual(decision["decision"], "OPTION_D")
+        self.assertEqual(decision["candidate_rows"], 8822)
+        self.assertTrue(decision["selected_contract"]["retain_all_rows"])
+        self.assertEqual(decision["predictive_conclusion"], "NO_PREDICTIVE_WINNER_ESTABLISHED")
+
+
+class OptionDProductionEvidenceTests(unittest.TestCase):
+    def test_option_d_production_artifact_and_model_boundary(self) -> None:
+        artifact_path = ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v2.csv"
+        artifact = pd.read_csv(artifact_path, dtype={"loan_id": str})
+        self.assertEqual(len(artifact), 8822)
+        self.assertEqual(artifact.duplicated(["loan_id", "as_of_month"]).sum(), 0)
+        self.assertEqual(artifact_path.stat().st_size, 1821487)
+        self.assertEqual(
+            hashlib.sha256(artifact_path.read_bytes()).hexdigest().upper(),
+            "A539750660A82DE5F7316445FD966A8F8A40EFE21281C6FF31A9A6D0D7D9EA28",
+        )
+        prohibited = {
+            "estimated_current_ltv",
+            "hpi",
+            "origination_hpi",
+            "estimated_property_value",
+            "hpi_available",
+            "current_balance_ratio",
+        }
+        self.assertFalse(prohibited & set(artifact))
+        self.assertIn("original_cltv", artifact)
+
+        qualification = json.loads(
+            (
+                ROOT / "data/processed/freddie/"
+                "prepayguard_one_month_ahead_modeling_v2_qualification.json"
+            ).read_bytes()
+        )
+        self.assertEqual(qualification["dataset_contract_status"], "QUALIFIED")
+        self.assertTrue(all(qualification["gates"].values()))
+        self.assertEqual(qualification["label_reconciliation"]["label_matches"], 8822)
+
+        model = json.loads((ROOT / "governance/model_validation_results_v2.json").read_bytes())
+        self.assertEqual(model["promotion_status"], "NOT_EXECUTED_BLOCKED")
+        self.assertEqual(model["fresh_holdout_status"], "LIMITED")
+        self.assertEqual(model["partition_counts"]["fresh_final_holdout"]["events"], 5)
+        self.assertEqual(model["threshold_metrics"]["status"], "UNSUPPORTED")
 
 
 if __name__ == "__main__":

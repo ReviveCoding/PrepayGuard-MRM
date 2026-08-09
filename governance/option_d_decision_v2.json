@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "decision": "OPTION_D",
+  "decision_status": "APPROVED_DATASET_CONTRACT",
+  "candidate_rows": 8822,
+  "selected_contract": {
+    "retain_all_rows": true,
+    "remove_feature": "estimated_current_ltv",
+    "remove_active_hpi_dependency": true,
+    "retain_original_cltv": true,
+    "retain_pmms": true,
+    "retain_point_in_time_laus": true
+  },
+  "prohibited_substitutions": [
+    "Census Division HPI",
+    "state all-transactions HPI",
+    "not-seasonally-adjusted HPI",
+    "current-revised HPI",
+    "HPI availability indicator",
+    "current_balance_ratio",
+    "original_ltv or an OLTV property-value proxy"
+  ],
+  "preserved_hpi_findings": {
+    "state_purchase_only_seasonally_adjusted_status": "BLOCKED",
+    "division_candidate_status": "PARTIALLY_QUALIFIED_NOT_ADOPTED",
+    "division_rows_with_both_levels": 8087,
+    "division_rows_missing_origination_level": 735,
+    "missing_training_rows": 734,
+    "training_rows": 2486,
+    "training_deletion_rate": 0.2953,
+    "missingness_concentration": "loan age 0 to 3",
+    "availability_indicator_finding": "nearly deterministic proxy for loan age and calendar time"
+  },
+  "candidate_dispositions": {
+    "A": "REJECTED_SAMPLE_SELECTION_RISK",
+    "B": "REJECTED_TIME_AND_SEASONING_PROXY_RISK",
+    "D": "SELECTED_FOR_SAMPLE_PRESERVATION_CONTRACT_CLARITY_AND_AUDIT_DEFENSIBILITY",
+    "D2": "REJECTED_UNAPPROVED_NEW_FEATURE"
+  },
+  "predictive_conclusion": "NO_PREDICTIVE_WINNER_ESTABLISHED",
+  "dataset_model_separation": "Dataset qualification does not imply model qualification, calibration, promotion, or production readiness."
+}

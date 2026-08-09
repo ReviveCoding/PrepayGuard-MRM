@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "decision": "OPTION_D",
+  "status": "QUALIFIED",
+  "artifact": {
+    "path": "data/processed/freddie/prepayguard_one_month_ahead_modeling_v2.csv",
+    "rows": 8822,
+    "bytes": 1821487,
+    "sha256": "A539750660A82DE5F7316445FD966A8F8A40EFE21281C6FF31A9A6D0D7D9EA28",
+    "date_range": ["2019-01", "2025-08"]
+  },
+  "deterministic_rebuild": {
+    "build_a": "tmp/option-d-build-a",
+    "build_b": "tmp/option-d-build-b",
+    "file_set_identical": true,
+    "byte_identical_files": 4,
+    "artifact_sha256_match": true,
+    "lineage_sha256": "448D1492229B7A62C3D4AC061C94B32B24876F7F2F1DBC44174E54898A4BB27D",
+    "manifest_sha256": "252BFB0B07CAA8BA2F5DAEB4699E1A863F1C102144F4196A915A1DC0AF3C188F",
+    "qualification_sha256": "BE5290365C9A419E213EE274F95BE6384DF53A12CE0668D754935F766BC7AB5F"
+  },
+  "row_and_label_gates": {
+    "duplicate_keys": 0,
+    "matched_rows": 8822,
+    "label_matches": 8822,
+    "label_mismatches": 0,
+    "v1_only_rows": 0,
+    "v2_only_rows": 0,
+    "key_sequence_matches_v1": true
+  },
+  "split_counts": {
+    "train": 2486,
+    "calibration": 1289,
+    "hard_test": 855,
+    "final_test": 508,
+    "embargo": 3684
+  },
+  "option_d_gates": {
+    "estimated_current_ltv_absent": true,
+    "hpi_columns_absent": true,
+    "hpi_availability_indicator_absent": true,
+    "current_balance_ratio_absent": true,
+    "original_cltv_retained": true,
+    "all_candidate_rows_retained": true,
+    "active_hpi_production_dependency": false
+  },
+  "source_qualification": {
+    "pmms": "QUALIFIED_POINT_IN_TIME",
+    "laus": "QUALIFIED_POINT_IN_TIME",
+    "fhfa_hpi": "BLOCKED_AND_REMOVED_FROM_PRODUCTION"
+  },
+  "conclusion": "Option D production v2 satisfies the approved dataset contract, schema, point-in-time, provenance, row-preservation, and reproducibility gates.",
+  "model_qualification_implication": "NONE"
+}

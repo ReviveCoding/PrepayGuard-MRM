@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from prepayguard.temporal.labels import build_one_month_labels
-from prepayguard.temporal.macro import monthly_pmms, scoring_at, select_hpi, select_laus
+from prepayguard.temporal.macro import monthly_pmms, scoring_at, select_laus
 from prepayguard.temporal.provenance import validate_provenance
 
 V2_SCHEMA_VERSION = "2.0"
@@ -47,12 +47,6 @@ V2_ARTIFACT_COLUMNS = (
     "market_rate",
     "unemployment_rate",
     "unemployment_reference_period",
-    "hpi",
-    "hpi_reference_period",
-    "origination_hpi",
-    "origination_hpi_reference_period",
-    "estimated_property_value",
-    "estimated_current_ltv",
     "refi_incentive",
     "market_rate_change_12m",
     "rate_regime",
@@ -110,9 +104,6 @@ def classify_hpi_report_eligibility(
 RECALCULATED_FEATURES = (
     "market_rate",
     "unemployment_rate",
-    "hpi",
-    "estimated_property_value",
-    "estimated_current_ltv",
     "refi_incentive",
     "rate_regime",
     "market_rate_change_12m",
@@ -206,9 +197,7 @@ def _lineage_json(
     market_ids = list(row["market_rate_record_ids"])
     rate_history_ids = _unique(market_ids + prior_rate_ids)
     macro_ids = _unique(market_ids + prior_rate_ids + incentive_history_ids) + [
-        str(row["unemployment_record_id"]),
-        str(row["hpi_record_id"]),
-        str(row["origination_hpi_record_id"]),
+        str(row["unemployment_record_id"])
     ]
     raw_hashes = sorted({raw_by_record[record_id] for record_id in macro_ids})
     return {
@@ -218,15 +207,6 @@ def _lineage_json(
         "features": {
             "market_rate": {"record_ids": market_ids, "aggregation": "arithmetic_mean"},
             "unemployment_rate": {"record_ids": [row["unemployment_record_id"]]},
-            "hpi": {"record_ids": [row["hpi_record_id"]]},
-            "estimated_property_value": {
-                "record_ids": [row["hpi_record_id"], row["origination_hpi_record_id"]],
-                "loan_fields": ["original_upb", "original_cltv"],
-            },
-            "estimated_current_ltv": {
-                "record_ids": [row["hpi_record_id"], row["origination_hpi_record_id"]],
-                "loan_fields": ["current_upb", "original_upb", "original_cltv"],
-            },
             "refi_incentive": {
                 "record_ids": market_ids,
                 "loan_fields": ["current_rate"],
@@ -273,29 +253,9 @@ def build_v2_frames(
         laus_selected, on=["as_of_month", "state"], how="left", validate="many_to_one"
     )
 
-    hpi_requests = (
-        base[["as_of_month", "origination_month", "state"]].drop_duplicates().reset_index(drop=True)
-    )
-    hpi_selected = pd.concat([hpi_requests, select_hpi(records, hpi_requests)], axis=1)
-    frame = frame.merge(
-        hpi_selected,
-        on=["as_of_month", "origination_month", "state"],
-        how="left",
-        validate="many_to_one",
-    )
-    required_macro = ["market_rate", "unemployment_rate", "hpi", "origination_hpi"]
+    required_macro = ["market_rate", "unemployment_rate"]
     if frame[required_macro].isna().any().any():
         raise ValueError("Release-aware macro coverage is incomplete")
-    invalid_cltv = frame["original_cltv"].notna() & frame["original_cltv"].le(0)
-    if invalid_cltv.any():
-        raise ValueError("Known original_cltv values must be positive")
-    original_property_value = frame["original_upb"] / (frame["original_cltv"] / 100.0)
-    frame["estimated_property_value"] = (
-        original_property_value * frame["hpi"] / frame["origination_hpi"]
-    )
-    frame["estimated_current_ltv"] = (
-        100.0 * frame["current_upb"] / frame["estimated_property_value"]
-    )
     frame["refi_incentive"] = frame["current_rate"] - frame["market_rate"]
     frame = _rate_features(frame)
     frame = frame.sort_values(["loan_id", "as_of_month"]).reset_index(drop=True)
@@ -339,8 +299,6 @@ def build_v2_frames(
     internal_columns = {
         "market_rate_record_ids",
         "unemployment_record_id",
-        "hpi_record_id",
-        "origination_hpi_record_id",
     }
     artifact = frame.drop(columns=[column for column in internal_columns if column in frame])
     missing_artifact = set(V2_ARTIFACT_COLUMNS) - set(artifact)
@@ -403,7 +361,12 @@ def serialize_v2_bundle(
             "sha256": hashlib.sha256(lineage_bytes).hexdigest().upper(),
         },
         "loan_source_sha256": frames.loan_source_sha256,
-        "production_qualified": set(source_qualification) == {"pmms", "laus", "hpi"}
+        "option_d": {
+            "retains_all_candidate_rows": True,
+            "removed_feature": "estimated_current_ltv",
+            "hpi_production_dependency": False,
+        },
+        "production_qualified": set(source_qualification) == {"pmms", "laus"}
         and all(source_qualification.values()),
         "provenance_schema_version": "2.0",
         "raw_source_sha256s": raw_hashes,
@@ -430,10 +393,9 @@ def write_v2_bundle(
     """Write only new v2 filenames, refusing unqualified production publication."""
 
     if production and (
-        set(source_qualification) != {"pmms", "laus", "hpi"}
-        or not all(source_qualification.values())
+        set(source_qualification) != {"pmms", "laus"} or not all(source_qualification.values())
     ):
-        raise ValueError("Production v2 publication requires qualified PMMS, LAUS, and HPI sources")
+        raise ValueError("Production v2 publication requires qualified PMMS and LAUS sources")
     destination = Path(output_directory)
     if destination.exists() and any(destination.iterdir()):
         raise ValueError(f"v2 output directory is not empty: {destination}")

@@ -33,7 +33,6 @@ REQUIRED_COLUMNS = {
     "state",
     "modification_flag",
     "delinquency_status",
-    "estimated_current_ltv",
     "refi_incentive",
     "unemployment_rate",
     "rate_regime",
@@ -52,7 +51,6 @@ MODEL_FEATURES = [
     "credit_score",
     "original_cltv",
     "original_dti",
-    "estimated_current_ltv",
     "refi_incentive",
     "positive_incentive_12m",
     "market_rate_change_12m",
@@ -128,7 +126,6 @@ def canonicalize_panel(frame: pd.DataFrame) -> pd.DataFrame:
         "original_cltv",
         "original_dti",
         "modification_flag",
-        "estimated_current_ltv",
         "refi_incentive",
         "unemployment_rate",
     }
@@ -217,12 +214,6 @@ def _validate_canonical_panel(frame: pd.DataFrame) -> ValidationResult:
         values = pd.to_numeric(frame[column], errors="coerce")
         if values.isna().any() or (values < 0).any() or (~np.isfinite(values)).any():
             raise ValueError(f"{column} must contain finite non-negative values")
-    estimated_ltv = pd.to_numeric(frame["estimated_current_ltv"], errors="coerce")
-    invalid_estimated_ltv = estimated_ltv.notna() & (
-        estimated_ltv.lt(0) | ~np.isfinite(estimated_ltv)
-    )
-    if invalid_estimated_ltv.any():
-        raise ValueError("estimated_current_ltv must be non-negative and finite when present")
     for column in ("loan_age", "remaining_term", "original_term"):
         month_values = frame[column].to_numpy(dtype=float)
         if not np.equal(month_values, np.floor(month_values)).all():

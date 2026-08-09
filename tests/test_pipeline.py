@@ -77,11 +77,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(frame), 40_709)
         self.assertEqual(
             _data_fingerprint(frame),
-            ("3b463ea22e3188e1fc47eada174dfc9d1adae7e1079e14d798554f0e2e2a3c4c"),
+            ("ef815f06d5f284346178ee0107a492d9244ad13a85215528d5c3b76542a1d580"),
         )
         self.assertEqual(
             _stable_run_id(config, "synthetic", frame),
-            "8de58090d1dbcebb",
+            "d531c514bd2a619a",
         )
 
     def test_run_id_changes_across_software_versions(self) -> None:

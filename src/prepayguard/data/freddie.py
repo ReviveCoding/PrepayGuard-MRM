@@ -310,10 +310,10 @@ def prepare_freddie_panel(
     if macro_path is None:
         raise ValueError(
             "A point-in-time macro file is required. It must contain report_month, market_rate, "
-            "unemployment_rate, and hpi."
+            "and unemployment_rate."
         )
     macro = pd.read_csv(macro_path)
-    macro_required = ["report_month", "market_rate", "unemployment_rate", "hpi"]
+    macro_required = ["report_month", "market_rate", "unemployment_rate"]
     missing_macro = set(macro_required) - set(macro)
     if missing_macro:
         raise ValueError(f"Macro file is missing columns: {sorted(missing_macro)}")
@@ -339,35 +339,17 @@ def prepare_freddie_panel(
         join_columns.append("state")
     if macro[join_columns].duplicated().any():
         raise ValueError(f"Macro keys must be unique: {join_columns}")
-    macro_keep = join_columns + ["market_rate", "unemployment_rate", "hpi", "rate_regime"]
+    macro_keep = join_columns + ["market_rate", "unemployment_rate", "rate_regime"]
     frame = frame.merge(macro[macro_keep], on=join_columns, how="left", validate="many_to_one")
-    if frame[["market_rate", "unemployment_rate", "hpi"]].isna().any().any():
+    if frame[["market_rate", "unemployment_rate"]].isna().any().any():
         raise ValueError("Macro coverage is incomplete for one or more loan months")
     frame["market_rate"] = pd.to_numeric(frame["market_rate"], errors="raise")
     frame["unemployment_rate"] = pd.to_numeric(frame["unemployment_rate"], errors="raise")
-    frame["hpi"] = pd.to_numeric(frame["hpi"], errors="raise")
-    if not np.isfinite(frame[["market_rate", "unemployment_rate", "hpi"]]).all().all():
+    if not np.isfinite(frame[["market_rate", "unemployment_rate"]]).all().all():
         raise ValueError("Macro values must be finite")
-    if (frame["hpi"] <= 0).any():
-        raise ValueError("HPI values must be positive")
     frame = frame.sort_values(["loan_id", "report_month"]).reset_index(drop=True)
-    if "state" in join_columns:
-        hpi_lookup = macro.set_index(["state", "report_month"])["hpi"]
-        orig_keys = pd.MultiIndex.from_arrays([frame["state"], frame["origination_month"]])
-        orig_hpi = pd.Series(hpi_lookup.reindex(orig_keys).to_numpy(), index=frame.index)
-    else:
-        hpi_lookup = macro.set_index("report_month")["hpi"]
-        orig_hpi = frame["origination_month"].map(hpi_lookup)
-    if orig_hpi.isna().any():
-        raise ValueError("HPI does not cover one or more origination months")
-    invalid_cltv = frame["original_cltv"].notna() & frame["original_cltv"].le(0)
-    if invalid_cltv.any():
-        raise ValueError("Known original_cltv values must be positive to estimate current LTV")
-    original_property_value = frame["original_upb"] / (frame["original_cltv"] / 100.0)
-    estimated_property_value = original_property_value * frame["hpi"] / orig_hpi
-    frame["estimated_current_ltv"] = 100.0 * frame["current_upb"] / estimated_property_value
     frame["refi_incentive"] = frame["current_rate"] - frame["market_rate"]
-    canonical, _ = validate_and_canonicalize_panel(frame.drop(columns=["zero_balance_code", "hpi"]))
+    canonical, _ = validate_and_canonicalize_panel(frame.drop(columns=["zero_balance_code"]))
     return canonical
 
 

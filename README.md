@@ -112,7 +112,6 @@ the private experiment. Re-review the mapping whenever Freddie revises the relea
 | [Freddie Mac SFLLD](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset) | Primary acquisition, monthly performance, and termination labels | Do not redistribute |
 | [Fannie Mae Loan Performance](https://capitalmarkets.fanniemae.com/credit-risk-transfer/single-family-credit-risk-transfer/fannie-mae-single-family-loan-performance-data) | Optional cross-agency external validation | Do not redistribute |
 | [FRED MORTGAGE30US](https://fred.stlouisfed.org/series/MORTGAGE30US) | Market mortgage rate and refinance incentive | Save retrieval/vintage metadata |
-| [FHFA HPI](https://www.fhfa.gov/house-price-index) | Estimated current property value/LTV | Save geography fallback |
 | [BLS LAUS](https://www.bls.gov/lau/data.htm) | State/local unemployment stress | Use point-in-time release rules |
 | [Treasury yield curve](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) | Rate scenarios and valuation | Aggregate deterministically |
 
@@ -122,6 +121,11 @@ FUNSD, DocVQA, EDGAR, CFPB complaint narratives, ISO 20022, M5, SEC statements, 
 used in this mortgage prepayment framework.
 
 See [docs/data_download.md](docs/data_download.md) and [docs/data_contract.md](docs/data_contract.md).
+
+The Option D v2 dataset contract intentionally excludes FHFA HPI and
+`estimated_current_ltv`. Historical HPI investigation evidence is retained under `governance/`, but
+HPI is not an executable production dependency and no geographic or revised-history fallback is
+permitted.
 
 ## Experiment protocol
 

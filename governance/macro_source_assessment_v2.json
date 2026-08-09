@@ -1,11 +1,12 @@
 {
   "assessment_timestamp": "2026-08-08T23:18:38.637059Z",
   "build_input_status": {
-    "fhfa_hpi": "BLOCKED",
     "pmms": "QUALIFIED_POINT_IN_TIME",
     "laus": "QUALIFIED_POINT_IN_TIME"
   },
-  "production_v2_authorized": false,
+  "production_v2_authorized": true,
+  "production_contract": "OPTION_D_NO_HPI",
+  "rejected_component_status": {"fhfa_hpi": "BLOCKED_AND_REMOVED_FROM_PRODUCTION"},
   "raw_directory": "data/raw/macro/v2",
   "second_pass_inventory": "governance/macro_source_inventory_v2.json",
   "second_pass_findings": {
@@ -27,20 +28,20 @@
     "laus": {
       "alfred_fallback": "COMPLETED",
       "direct_download_result": "HTTP 403 for correct archived HTML, TXT, and PDF URLs",
-      "finding": "Official ALFRED series NJUR and NYUR are monthly seasonally adjusted state unemployment rates from BLS release 112. Output-type 1 real-time observations cover all 80 required reference months from 2018-12 through 2025-07. Each initial realtime_start exactly matches the corresponding BLS archive release date; all revisions and non-overlapping real-time intervals are preserved.",
+      "finding": "Official <STATE>UR series for all 38 states represented in qualified v1 are monthly seasonally adjusted state unemployment rates from BLS release 112. Output-type 1 real-time observations cover all 80 required reference months from 2018-12 through 2025-07. Each initial realtime_start exactly matches the corresponding BLS archive release date; all revisions and non-overlapping real-time intervals are preserved.",
       "required_release_count": 80,
       "environment_setup_required": null,
-      "series": {"NJ": "NJUR", "NY": "NYUR"},
+      "series": "governance/laus_acquisition_v2.json",
       "source_agency": "U.S. Bureau of Labor Statistics",
       "frequency": "Monthly",
       "seasonal_adjustment": "Seasonally Adjusted",
       "reference_month_coverage": "2018-12 through 2025-07 (80 of 80 for each series)",
-      "candidate_scoring_month_coverage": "2019-01 through 2025-08 (80 of 80 for each state)",
-      "vintage_rows": {"NJUR": 283, "NYUR": 277},
-      "initial_release_date_comparison": {"NJUR": "80 of 80 match BLS archive dates", "NYUR": "80 of 80 match BLS archive dates"},
-      "realtime_interval_gaps": {"NJUR": 0, "NYUR": 0},
+      "candidate_scoring_month_coverage": "2,076 distinct state/month requests covering all 8,822 rows",
+      "vintage_rows": 10478,
+      "initial_release_date_comparison": "3,040 of 3,040 state/reference initial releases match BLS archive dates",
+      "realtime_interval_gaps": 0,
       "available_at_basis": "CONSERVATIVE_UPPER_BOUND at the following America/New_York midnight because ALFRED supplies a release date, not an intraday publication time; none of the 80 initial releases is month-end.",
-      "retrieval_ledger": "governance/alfred_retrieval_ledger_v2.json",
+      "retrieval_ledger": "governance/laus_acquisition_v2.json",
       "status": "QUALIFIED_POINT_IN_TIME"
     },
     "pmms": {

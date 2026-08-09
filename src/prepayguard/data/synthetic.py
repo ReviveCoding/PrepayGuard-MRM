@@ -201,7 +201,6 @@ def generate_synthetic_panel(
                     "state": state,
                     "modification_flag": current_modification,
                     "delinquency_status": delinquency,
-                    "estimated_current_ltv": estimated_ltv,
                     "refi_incentive": refi_incentive,
                     "unemployment_rate": unemployment,
                     "rate_regime": regime,

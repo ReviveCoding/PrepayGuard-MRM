@@ -19,7 +19,10 @@ Each row is the state of one at-risk or terminating loan in one reporting month.
 
 ## Point-in-time macro and derived attributes
 
-`market_rate`, `unemployment_rate`, `estimated_current_ltv`, `refi_incentive`, and `rate_regime`.
+`market_rate`, `unemployment_rate`, `refi_incentive`, and `rate_regime`. The v2 Option D contract
+retains `original_cltv` as an origination attribute but intentionally excludes HPI,
+`estimated_property_value`, and `estimated_current_ltv`; CLTV is never converted into a property
+value proxy.
 
 Interest-rate fields use percentage points (`6.5`, not `0.065`); ratio fields carrying `ltv` or
 `dti` also use percentage points. Official servicing gaps are preserved. Calendar features use true

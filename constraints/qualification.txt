@@ -8,7 +8,6 @@ mypy==1.20.2
 numpy==2.2.6
 pandas==2.3.2
 pandas-stubs==2.3.3.260113
-pdfplumber==0.11.10
 pip==26.1.2
 pip-audit==2.10.1
 pytest==9.1.1

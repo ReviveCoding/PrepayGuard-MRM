@@ -12,13 +12,9 @@ sources:
   mortgage30us:
     role: refinance_incentive
     url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US
-  fhfa_hpi:
-    role: estimated_current_ltv
-    url: https://www.fhfa.gov/house-price-index
   bls_laus:
     role: local_labor_stress
     url: https://www.bls.gov/lau/data.htm
   treasury_curve:
     role: rate_scenarios_and_valuation
     url: https://home.treasury.gov/treasury-daily-interest-rate-xml-feed
-
