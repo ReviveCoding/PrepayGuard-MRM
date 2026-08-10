@@ -1,0 +1,33 @@
+# Reviewed against Freddie Mac SFLLD Release 47 disclosure changes and
+# File Headers effective July 2026. Keep the applicable official documents
+# and raw-file checksums with every private experiment.
+delimiter: "|"
+has_header: true
+
+origination_columns:
+  loan_id: "LOAN IDENTIFIER"
+  origination_month: "FIRST PAYMENT DATE"
+  original_upb: "ORIGINAL UPB"
+  original_rate: "ORIGINAL INTEREST RATE"
+  original_term: "ORIGINAL LOAN TERM"
+  credit_score: "CLASSIC FICO"
+  original_cltv: "ORIGINAL COMBINED LOAN-TO-VALUE (CLTV)"
+  original_dti: "ORIGINAL DEBT-TO-INCOME (DTI) RATIO"
+  loan_purpose: "LOAN PURPOSE"
+  state: "PROPERTY STATE"
+
+performance_columns:
+  loan_id: "LOAN IDENTIFIER"
+  report_month: "PERIOD"
+  current_upb: "CURRENT ACTUAL UPB"
+  current_rate: "CURRENT INTEREST RATE"
+  loan_age: "LOAN AGE"
+  remaining_term: "REMAINING MONTHS TO LEGAL MATURITY"
+  delinquency_status: "CURRENT LOAN DELINQUENCY STATUS"
+  modification_flag: "MODIFICATION FLAG"
+  zero_balance_code: "ZERO BALANCE CODE"
+
+event_codes:
+  prepay: ["01"]
+  credit: ["02", "03", "09"]
+  censor: ["15", "16", "96"]

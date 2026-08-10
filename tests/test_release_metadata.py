@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import re
 import tomllib
 import unittest
@@ -21,15 +20,10 @@ class ReleaseMetadataTests(unittest.TestCase):
 
         citation = repo.joinpath("CITATION.cff").read_text(encoding="utf-8")
         self.assertRegex(citation, rf"(?m)^version: {re.escape(version)}$")
-        self.assertTrue(
-            repo.joinpath("RELEASE_NOTES.md")
-            .read_text(encoding="utf-8")
-            .startswith(f"# PrepayGuard-MRM {version} release notes\n")
-        )
-        handoff = json.loads(
-            repo.joinpath("release_candidate_handoff.json").read_text(encoding="utf-8")
-        )
-        self.assertEqual(handoff["version"], version)
+        final_report = repo.joinpath("PREPAYGUARD_MRM_FINAL_REPORT.md").read_text(encoding="utf-8")
+        self.assertTrue(final_report.startswith(f"# PrepayGuard-MRM {version} Final Report\n"))
+        self.assertIn(f"Project/version: `PrepayGuard-MRM {version}`", final_report)
+        self.assertIn("development codebase", final_report)
 
 
 if __name__ == "__main__":

@@ -35,11 +35,29 @@ data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv
 *.joblib
 *.whl
 *.tar.gz
+*.zip
+*.7z
+*.rar
+*.bak
+*.backup
+*.ckpt
+*.pkl
+*.pickle
+*.onnx
+*.pt
+*.pth
+*.h5
+*.hdf5
+predictions/
+predictions.*
 
 # Generated experiment artifacts
 outputs/*
 !outputs/.gitkeep
 qualification/results/
+closeout-audit/
+*closeout-quarantine*/
+local-reports/
 
 # Local secrets
 .env
@@ -49,3 +67,8 @@ qualification/results/
 *.pem
 *.token
 credentials*.json
+secrets*.json
+*.pfx
+*.p12
+*.crt
+*.cer
