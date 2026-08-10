@@ -36,7 +36,7 @@ performance evidence.
 - Original main HEAD: `57d154dc9e09c3bbe44b16ac64a343524699f699`
 - Audited temporal-v2 baseline: `b517a9086930a866391d5f3a7de3b218f0eeaf71`
 - Audited production-v2 dataset-contract commit: `fcdd55f4bb2eaf375974a4cc03b6926da7c32ec6`
-- Final closeout content commit: `FINAL_CLOSEOUT_COMMIT_PENDING`
+- Final closeout content commit: `984a0c3912795f5ebd39aee61999dc617db58a97`
 - A narrow follow-up commit may record the content-commit SHA without amending or rewriting either
   audited commit; its identity is the Git commit containing that metadata update.
 
