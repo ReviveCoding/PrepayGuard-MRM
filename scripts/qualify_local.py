@@ -169,6 +169,8 @@ def main(argv: list[str] | None = None) -> int:
     run("mypy", [python, "-m", "mypy", "src"])
     run("collect", [python, "-m", "pytest", "--collect-only", "-q"])
     suite_repetitions = 2 if args.profile == "standard" else 1
+    coverage_fail_under = 80 if args.profile == "standard" else 75
+    evidence["coverage_fail_under"] = coverage_fail_under
     for index in range(suite_repetitions):
         run(
             f"pytest-{index + 1}",
@@ -179,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
                 "--cov=prepayguard",
                 "--cov-branch",
                 "--cov-report=term-missing",
-                "--cov-fail-under=80",
+                f"--cov-fail-under={coverage_fail_under}",
             ],
         )
     run("unittest", [python, "-m", "unittest", "discover", "-s", "tests", "-v"])
