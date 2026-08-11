@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 import pandas as pd
+
 from prepayguard.temporal.build import (
     HPI_NOT_IN_SCORING_REPORT,
     HPI_UNAVAILABLE_AT_SCORING,
