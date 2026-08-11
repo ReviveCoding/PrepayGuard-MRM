@@ -39,8 +39,12 @@ from prepayguard.temporal.provenance import (
 )
 
 ROOT = Path(__file__).parents[1]
-V1_ARTIFACT = ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv"
-V2_ARTIFACT = ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v2.csv"
+V1_ARTIFACT = (
+    ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv"
+)
+V2_ARTIFACT = (
+    ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v2.csv"
+)
 CANONICAL_OBSERVATIONS = (
     ROOT / "data/processed/freddie/release47_2019Q1_matched_250_canonical.csv"
 )
@@ -48,7 +52,9 @@ V2_QUALIFICATION = (
     ROOT
     / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v2_qualification.json"
 )
-LOCAL_DATA_REQUIRED = "requires qualified local data artifacts omitted from the source repository"
+LOCAL_DATA_REQUIRED = (
+    "requires qualified local data artifacts omitted from the source repository"
+)
 RETRIEVED = "2026-08-04T12:00:00Z"
 LOAN_SOURCE_HASH = "D" * 64
 
@@ -256,7 +262,9 @@ class TemporalBoundaryTests(unittest.TestCase):
         self.assertEqual(len(selected.iloc[0]["market_rate_record_ids"]), 2)
 
     def test_laus_selects_latest_eligible_reference_and_revision(self) -> None:
-        requests = pd.DataFrame({"as_of_month": [pd.Timestamp("2020-01-01")], "state": ["NJ"]})
+        requests = pd.DataFrame(
+            {"as_of_month": [pd.Timestamp("2020-01-01")], "state": ["NJ"]}
+        )
         selected = select_laus(_provenance(), requests)
         self.assertEqual(float(selected.iloc[0]["unemployment_rate"]), 4.1)
         self.assertEqual(selected.iloc[0]["unemployment_reference_period"], "2019-12")
@@ -306,12 +314,16 @@ class TemporalBoundaryTests(unittest.TestCase):
         )
         selected = select_hpi(_provenance(), requests)
         self.assertListEqual(selected["hpi"].tolist(), [101.0, 105.0])
-        self.assertListEqual(selected["hpi_reference_period"].tolist(), ["2019-Q3", "2019-Q4"])
+        self.assertListEqual(
+            selected["hpi_reference_period"].tolist(), ["2019-Q3", "2019-Q4"]
+        )
         self.assertListEqual(selected["origination_hpi"].tolist(), [101.0, 101.0])
 
 
 class ProvenanceTests(unittest.TestCase):
-    def test_official_pmms_archive_calendar_handles_method_change_and_month_end(self) -> None:
+    def test_official_pmms_archive_calendar_handles_method_change_and_month_end(
+        self,
+    ) -> None:
         history = b"date,pmms30\n1/31/2019,4.46\n11/17/2022,6.61\n6/18/2025,6.81\n"
         archives = {
             2019: b"<strong>January 31, 2019</strong><th>Average Rates</th><td>4.46%</td>",
@@ -341,7 +353,8 @@ class ProvenanceTests(unittest.TestCase):
             hypothetical_month_end, {2025: hypothetical_archive}
         )
         self.assertGreater(
-            pd.Timestamp(shifted["2025-04-30"][1]), scoring_at(pd.Timestamp("2025-04-01"))
+            pd.Timestamp(shifted["2025-04-30"][1]),
+            scoring_at(pd.Timestamp("2025-04-01")),
         )
 
         parsed = parse_pmms_history(
@@ -350,12 +363,18 @@ class ProvenanceTests(unittest.TestCase):
             retrieval_timestamp=RETRIEVED,
         )
         self.assertEqual(parsed.iloc[0]["release_date"], "2025-04-30")
-        self.assertEqual(parsed.iloc[0]["available_at_basis"], AVAILABLE_AT_CONSERVATIVE)
-        self.assertEqual(parsed.iloc[0]["available_at"], pd.Timestamp("2025-05-01T04:00:00Z"))
+        self.assertEqual(
+            parsed.iloc[0]["available_at_basis"], AVAILABLE_AT_CONSERVATIVE
+        )
+        self.assertEqual(
+            parsed.iloc[0]["available_at"], pd.Timestamp("2025-05-01T04:00:00Z")
+        )
 
     def test_pmms_archive_and_history_must_agree(self) -> None:
         history = b"date,pmms30\n1/31/2019,4.46\n"
-        archive = b"<strong>January 31, 2019</strong><th>Average Rates</th><td>4.47%</td>"
+        archive = (
+            b"<strong>January 31, 2019</strong><th>Average Rates</th><td>4.47%</td>"
+        )
         with self.assertRaisesRegex(ValueError, "disagree"):
             build_pmms_publication_calendar(history, {2019: archive})
 
@@ -372,7 +391,11 @@ New York 200 190 10 5.0 202 193 9 4.5
             retrieval_timestamp=RETRIEVED,
         )
         self.assertEqual(
-            float(first.query("geography == 'NJ' and reference_period == '2019-12'").iloc[0].value),
+            float(
+                first.query("geography == 'NJ' and reference_period == '2019-12'")
+                .iloc[0]
+                .value
+            ),
             4.9,
         )
         revised_raw = ordinary.replace(b"101 96 5 4.9", b"101 96 5 4.8")
@@ -383,7 +406,9 @@ New York 200 190 10 5.0 202 193 9 4.5
             available_at="2020-03-01T10:00:00-05:00",
             retrieval_timestamp=RETRIEVED,
         )
-        intervals = assign_realtime_intervals(pd.concat([first, revised], ignore_index=True))
+        intervals = assign_realtime_intervals(
+            pd.concat([first, revised], ignore_index=True)
+        )
         nj = intervals.query("geography == 'NJ' and reference_period == '2019-12'")
         self.assertEqual(nj.iloc[0]["realtime_end"], "2020-02-29")
         self.assertEqual(nj.iloc[1]["realtime_start"], "2020-03-01")
@@ -419,7 +444,9 @@ New York 200 190 10 5.0 202 193 9 4.5
         with self.assertRaisesRegex(ValueError, "64 hexadecimal"):
             validate_provenance(pd.DataFrame([row]))
 
-    def test_official_parsers_propagate_raw_sha256_and_enforce_methodology(self) -> None:
+    def test_official_parsers_propagate_raw_sha256_and_enforce_methodology(
+        self,
+    ) -> None:
         raw = (
             b"period,observed,geo,value,released,available\n"
             b"2020-01,2020-01-09,US,3.5,2020-01-09,2020-01-09T10:00:00-05:00\n"
@@ -474,7 +501,9 @@ New York 200 190 10 5.0 202 193 9 4.5
     def test_raw_official_adapters_require_explicit_release_metadata(self) -> None:
         pmms = b"date,pmms30\n1/9/2020,3.5\n"
         with self.assertRaisesRegex(ValueError, "publication timestamps"):
-            parse_pmms_history(pmms, publication_calendar={}, retrieval_timestamp=RETRIEVED)
+            parse_pmms_history(
+                pmms, publication_calendar={}, retrieval_timestamp=RETRIEVED
+            )
         parsed_pmms = parse_pmms_history(
             pmms,
             publication_calendar={"2020-01-09": "2020-01-09T10:00:00-05:00"},
@@ -505,7 +534,9 @@ New York 200 190 10 5.0 202 193 9 4.5
         )
         self.assertEqual(parsed_bls.iloc[0]["reference_period"], "2019-12")
 
-        fhfa = b"state\tyr\tqtr\tindex_nsa\tindex_sa\tWarning\nNJ\t2019\t4\t100\t101\t\n"
+        fhfa = (
+            b"state\tyr\tqtr\tindex_nsa\tindex_sa\tWarning\nNJ\t2019\t4\t100\t101\t\n"
+        )
         parsed_fhfa = parse_fhfa_purchase_only_state_snapshot(
             fhfa,
             release_date="2020-02-25",
@@ -516,7 +547,9 @@ New York 200 190 10 5.0 202 193 9 4.5
         self.assertEqual(parsed_fhfa.iloc[0]["source_series"], "FHFA_PO_STATE_NJ_SA")
         self.assertEqual(parsed_fhfa.iloc[0]["raw_sha256"], sha256_bytes(fhfa))
 
-    def test_alfred_laus_vintage_intervals_are_conservative_and_revision_aware(self) -> None:
+    def test_alfred_laus_vintage_intervals_are_conservative_and_revision_aware(
+        self,
+    ) -> None:
         raw = json.dumps(
             {
                 "output_type": 1,
@@ -543,8 +576,12 @@ New York 200 190 10 5.0 202 193 9 4.5
         self.assertEqual(parsed["geography"].tolist(), ["NJ", "NJ"])
         self.assertEqual(parsed["value"].tolist(), [4.0, 3.9])
         self.assertEqual(parsed.iloc[0]["release_date"], "2019-01-18")
-        self.assertEqual(parsed.iloc[0]["available_at"].isoformat(), "2019-01-19T05:00:00+00:00")
-        self.assertEqual(parsed.iloc[0]["available_at_basis"], AVAILABLE_AT_CONSERVATIVE)
+        self.assertEqual(
+            parsed.iloc[0]["available_at"].isoformat(), "2019-01-19T05:00:00+00:00"
+        )
+        self.assertEqual(
+            parsed.iloc[0]["available_at_basis"], AVAILABLE_AT_CONSERVATIVE
+        )
         self.assertEqual(parsed.iloc[0]["realtime_end"], "2019-03-10")
         self.assertEqual(parsed.iloc[0]["raw_sha256"], sha256_bytes(raw))
 
@@ -556,8 +593,12 @@ New York 200 190 10 5.0 202 193 9 4.5
             parsed,
             pd.DataFrame({"as_of_month": ["2019-03"], "state": ["NJ"]}),
         )
-        self.assertEqual(float(selected_before_revision.iloc[0]["unemployment_rate"]), 4.0)
-        self.assertEqual(float(selected_after_revision.iloc[0]["unemployment_rate"]), 3.9)
+        self.assertEqual(
+            float(selected_before_revision.iloc[0]["unemployment_rate"]), 4.0
+        )
+        self.assertEqual(
+            float(selected_after_revision.iloc[0]["unemployment_rate"]), 3.9
+        )
 
     def test_alfred_laus_rejects_wrong_series_and_non_interval_output(self) -> None:
         raw = json.dumps({"output_type": 4, "count": 1, "observations": [{}]}).encode()
@@ -566,7 +607,9 @@ New York 200 190 10 5.0 202 193 9 4.5
                 raw, source_series="LASST340000000000003", retrieval_timestamp=RETRIEVED
             )
         with self.assertRaisesRegex(ValueError, "output_type=1"):
-            parse_alfred_laus_vintages(raw, source_series="NYUR", retrieval_timestamp=RETRIEVED)
+            parse_alfred_laus_vintages(
+                raw, source_series="NYUR", retrieval_timestamp=RETRIEVED
+            )
 
     def test_alfred_laus_supports_verified_state_series(self) -> None:
         raw = json.dumps(
@@ -592,7 +635,9 @@ New York 200 190 10 5.0 202 193 9 4.5
         self.assertEqual(parsed.iloc[0]["geography"], "IA")
         self.assertEqual(parsed.iloc[0]["source_series"], "IAUR")
 
-    def test_fhfa_pdf_current_state_extraction_is_explicitly_not_historical_panel(self) -> None:
+    def test_fhfa_pdf_current_state_extraction_is_explicitly_not_historical_panel(
+        self,
+    ) -> None:
         class Page:
             def __init__(self, text: str) -> None:
                 self.text = text
@@ -651,7 +696,9 @@ class LabelTests(unittest.TestCase):
         self.assertTrue(build_one_month_labels(observations).empty)
 
     def test_stable_row_key_must_be_unique(self) -> None:
-        observations = pd.concat([_observations(), _observations().iloc[[0]]], ignore_index=True)
+        observations = pd.concat(
+            [_observations(), _observations().iloc[[0]]], ignore_index=True
+        )
         with self.assertRaisesRegex(ValueError, "row keys must be unique"):
             build_one_month_labels(observations)
 
@@ -675,8 +722,12 @@ class V2BuildTests(unittest.TestCase):
     def test_report_only_hpi_eligibility_recalculates_exclusions(self) -> None:
         observations = pd.read_csv(CANONICAL_OBSERVATIONS, dtype={"loan_id": str})
         candidates = build_one_month_labels(observations)
-        inventory = json.loads((ROOT / "governance/macro_source_inventory_v2.json").read_bytes())
-        releases = {snapshot[0]: snapshot[1] for snapshot in inventory["fhfa_hpi"]["snapshots"]}
+        inventory = json.loads(
+            (ROOT / "governance/macro_source_inventory_v2.json").read_bytes()
+        )
+        releases = {
+            snapshot[0]: snapshot[1] for snapshot in inventory["fhfa_hpi"]["snapshots"]
+        }
         eligibility = classify_hpi_report_eligibility(
             candidates,
             releases,
@@ -685,10 +736,12 @@ class V2BuildTests(unittest.TestCase):
         self.assertEqual(len(eligibility), 8822)
         self.assertEqual(int(eligibility["hpi_eligible"].sum()), 730)
         self.assertEqual(
-            int(eligibility["exclusion_reason"].eq(HPI_UNAVAILABLE_AT_SCORING).sum()), 735
+            int(eligibility["exclusion_reason"].eq(HPI_UNAVAILABLE_AT_SCORING).sum()),
+            735,
         )
         self.assertEqual(
-            int(eligibility["exclusion_reason"].eq(HPI_NOT_IN_SCORING_REPORT).sum()), 7357
+            int(eligibility["exclusion_reason"].eq(HPI_NOT_IN_SCORING_REPORT).sum()),
+            7357,
         )
 
     def test_required_features_are_recalculated_and_fully_lineaged(self) -> None:
@@ -747,7 +800,9 @@ class V2BuildTests(unittest.TestCase):
         frames = build_v2_frames(
             _observations(), _provenance(), loan_source_sha256=LOAN_SOURCE_HASH
         )
-        bundle = serialize_v2_bundle(frames, source_qualification={"pmms": True, "laus": True})
+        bundle = serialize_v2_bundle(
+            frames, source_qualification={"pmms": True, "laus": True}
+        )
         self.assertIn(V2_ARTIFACT_NAME, bundle)
         self.assertNotIn("prepayguard_one_month_ahead_modeling_v1.csv", bundle)
         manifest = json.loads(bundle[V2_MANIFEST_NAME])
@@ -765,22 +820,36 @@ class QualifiedV1ImmutabilityTests(unittest.TestCase):
             rows = sum(1 for _ in handle) - 1
         self.assertEqual(rows, 8822)
         self.assertEqual(stat.st_size, 1883664)
-        self.assertEqual(digest, "11E1DE23F6C489F0E5358959DA3B7AE36F228335C73C3C99DC110CAA4D34A8F8")
-        self.assertEqual(stat.st_mtime_ns, pd.Timestamp("2026-08-04T07:27:13.9851321Z").value)
+        self.assertEqual(
+            digest, "11E1DE23F6C489F0E5358959DA3B7AE36F228335C73C3C99DC110CAA4D34A8F8"
+        )
+        self.assertEqual(
+            stat.st_mtime_ns, pd.Timestamp("2026-08-04T07:27:13.9851321Z").value
+        )
 
-        manifest = json.loads((ROOT / "governance/v1_artifact_manifest.json").read_bytes())
+        manifest = json.loads(
+            (ROOT / "governance/v1_artifact_manifest.json").read_bytes()
+        )
         self.assertEqual(manifest["data_row_count"], rows)
         self.assertEqual(manifest["byte_size"], stat.st_size)
         self.assertEqual(manifest["sha256"], digest)
-        self.assertEqual(manifest["last_write_time_utc"], "2026-08-04T07:27:13.9851321Z")
+        self.assertEqual(
+            manifest["last_write_time_utc"], "2026-08-04T07:27:13.9851321Z"
+        )
 
     def test_source_assessment_fails_closed_and_records_every_response(self) -> None:
-        assessment = json.loads((ROOT / "governance/macro_source_assessment_v2.json").read_bytes())
+        assessment = json.loads(
+            (ROOT / "governance/macro_source_assessment_v2.json").read_bytes()
+        )
         self.assertTrue(assessment["production_v2_authorized"])
         self.assertEqual(assessment["production_contract"], "OPTION_D_NO_HPI")
         self.assertEqual(set(assessment["build_input_status"]), {"pmms", "laus"})
-        self.assertEqual(assessment["build_input_status"]["pmms"], "QUALIFIED_POINT_IN_TIME")
-        self.assertEqual(assessment["build_input_status"]["laus"], "QUALIFIED_POINT_IN_TIME")
+        self.assertEqual(
+            assessment["build_input_status"]["pmms"], "QUALIFIED_POINT_IN_TIME"
+        )
+        self.assertEqual(
+            assessment["build_input_status"]["laus"], "QUALIFIED_POINT_IN_TIME"
+        )
         self.assertEqual(
             assessment["rejected_component_status"]["fhfa_hpi"],
             "BLOCKED_AND_REMOVED_FROM_PRODUCTION",
@@ -791,13 +860,21 @@ class QualifiedV1ImmutabilityTests(unittest.TestCase):
             self.assertRegex(request["response_sha256"], r"^[0-9A-F]{64}$")
             self.assertTrue(request["url"].startswith("https://"))
 
-        inventory = json.loads((ROOT / assessment["second_pass_inventory"]).read_bytes())
+        inventory = json.loads(
+            (ROOT / assessment["second_pass_inventory"]).read_bytes()
+        )
         self.assertEqual(len(inventory["pmms"]["annual_archives"]), 7)
-        self.assertEqual(len(inventory["laus"]["required_reference_month_to_archive_stem"]), 80)
+        self.assertEqual(
+            len(inventory["laus"]["required_reference_month_to_archive_stem"]), 80
+        )
         self.assertEqual(len(inventory["fhfa_hpi"]["snapshots"]), 28)
         self.assertTrue(inventory["laus"]["alfred"]["attempted"])
-        self.assertEqual(inventory["laus"]["alfred"]["status"], "QUALIFIED_POINT_IN_TIME")
-        self.assertEqual(inventory["fhfa_hpi"]["alfred_discovery"]["exact_state_series_count"], 0)
+        self.assertEqual(
+            inventory["laus"]["alfred"]["status"], "QUALIFIED_POINT_IN_TIME"
+        )
+        self.assertEqual(
+            inventory["fhfa_hpi"]["alfred_discovery"]["exact_state_series_count"], 0
+        )
         for snapshot in inventory["fhfa_hpi"]["snapshots"]:
             self.assertRegex(snapshot[-1], r"^[0-9A-F]{64}$")
 
@@ -814,9 +891,13 @@ class QualifiedV1ImmutabilityTests(unittest.TestCase):
         self.assertEqual(discovery["candidate_state_count"], 38)
         self.assertEqual(discovery["exact_state_purchase_only_quarterly_sa_count"], 0)
         self.assertTrue(
-            all(row["qualification_status"] == "REJECTED" for row in discovery["series"])
+            all(
+                row["qualification_status"] == "REJECTED" for row in discovery["series"]
+            )
         )
-        self.assertTrue(all(row["frequency"] == "Quarterly" for row in discovery["series"]))
+        self.assertTrue(
+            all(row["frequency"] == "Quarterly" for row in discovery["series"])
+        )
         self.assertTrue(
             all(
                 row["seasonal_adjustment"] == "Not Seasonally Adjusted"
@@ -834,7 +915,9 @@ class QualifiedV1ImmutabilityTests(unittest.TestCase):
             self.assertIn("api_key=%5BREDACTED%5D", request["url_redacted"])
             self.assertRegex(request["response_sha256"], r"^[0-9A-F]{64}$")
 
-        exclusions = json.loads((ROOT / "governance/hpi_exclusion_manifest_v2.json").read_bytes())
+        exclusions = json.loads(
+            (ROOT / "governance/hpi_exclusion_manifest_v2.json").read_bytes()
+        )
         self.assertEqual(exclusions["candidate_rows"], 8822)
         self.assertEqual(exclusions["eligible_rows"], 730)
         self.assertEqual(exclusions["reasons"][HPI_UNAVAILABLE_AT_SCORING]["rows"], 735)
@@ -851,11 +934,15 @@ class QualifiedV1ImmutabilityTests(unittest.TestCase):
             self.assertIn("api_key=%5BREDACTED%5D", request["url_redacted"])
             self.assertRegex(request["response_sha256"], r"^[0-9A-F]{64}$")
 
-        decision = json.loads((ROOT / "governance/option_d_decision_v2.json").read_bytes())
+        decision = json.loads(
+            (ROOT / "governance/option_d_decision_v2.json").read_bytes()
+        )
         self.assertEqual(decision["decision"], "OPTION_D")
         self.assertEqual(decision["candidate_rows"], 8822)
         self.assertTrue(decision["selected_contract"]["retain_all_rows"])
-        self.assertEqual(decision["predictive_conclusion"], "NO_PREDICTIVE_WINNER_ESTABLISHED")
+        self.assertEqual(
+            decision["predictive_conclusion"], "NO_PREDICTIVE_WINNER_ESTABLISHED"
+        )
 
 
 class OptionDProductionEvidenceTests(unittest.TestCase):
@@ -888,7 +975,9 @@ class OptionDProductionEvidenceTests(unittest.TestCase):
         self.assertTrue(all(qualification["gates"].values()))
         self.assertEqual(qualification["label_reconciliation"]["label_matches"], 8822)
 
-        model = json.loads((ROOT / "governance/model_validation_results_v2.json").read_bytes())
+        model = json.loads(
+            (ROOT / "governance/model_validation_results_v2.json").read_bytes()
+        )
         self.assertEqual(model["promotion_status"], "NOT_EXECUTED_BLOCKED")
         self.assertEqual(model["fresh_holdout_status"], "LIMITED")
         self.assertEqual(model["partition_counts"]["fresh_final_holdout"]["events"], 5)
