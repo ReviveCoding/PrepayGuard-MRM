@@ -107,9 +107,7 @@ def _request(
 ) -> tuple[bytes, dict[str, Any]]:
     public_parameters = dict(parameters)
     request_parameters = {**parameters, "file_type": "json", "api_key": api_key}
-    url = _validate_fred_url(
-        f"{API}/{endpoint}?{urllib.parse.urlencode(request_parameters)}"
-    )
+    url = _validate_fred_url(f"{API}/{endpoint}?{urllib.parse.urlencode(request_parameters)}")
     last_error = ""
     for attempt in range(1, 4):
         retrieved_at = datetime.now(UTC).isoformat().replace("+00:00", "Z")
