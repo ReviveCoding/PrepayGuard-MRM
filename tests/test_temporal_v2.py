@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pandas as pd
 
@@ -39,6 +39,16 @@ from prepayguard.temporal.provenance import (
 )
 
 ROOT = Path(__file__).parents[1]
+V1_ARTIFACT = ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv"
+V2_ARTIFACT = ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v2.csv"
+CANONICAL_OBSERVATIONS = (
+    ROOT / "data/processed/freddie/release47_2019Q1_matched_250_canonical.csv"
+)
+V2_QUALIFICATION = (
+    ROOT
+    / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v2_qualification.json"
+)
+LOCAL_DATA_REQUIRED = "requires qualified local data artifacts omitted from the source repository"
 RETRIEVED = "2026-08-04T12:00:00Z"
 LOAN_SOURCE_HASH = "D" * 64
 
@@ -608,7 +618,9 @@ New York 200 190 10 5.0 202 193 9 4.5
                 return None
 
         raw = b"synthetic official report fixture"
-        with patch("pdfplumber.open", return_value=Report()):
+        fake_pdfplumber = Mock()
+        fake_pdfplumber.open.return_value = Report()
+        with patch.dict("sys.modules", {"pdfplumber": fake_pdfplumber}):
             parsed = extract_fhfa_report_current_state_hpi(
                 raw,
                 expected_quarter="2022Q4",
@@ -643,15 +655,12 @@ class LabelTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "row keys must be unique"):
             build_one_month_labels(observations)
 
+    @unittest.skipUnless(
+        V1_ARTIFACT.is_file() and CANONICAL_OBSERVATIONS.is_file(), LOCAL_DATA_REQUIRED
+    )
     def test_v1_label_reconciliation_is_exact_on_evidenced_key(self) -> None:
-        v1 = pd.read_csv(
-            ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv",
-            dtype={"loan_id": str},
-        )
-        observations = pd.read_csv(
-            ROOT / "data/processed/freddie/release47_2019Q1_matched_250_canonical.csv",
-            dtype={"loan_id": str},
-        )
+        v1 = pd.read_csv(V1_ARTIFACT, dtype={"loan_id": str})
+        observations = pd.read_csv(CANONICAL_OBSERVATIONS, dtype={"loan_id": str})
         v2 = build_one_month_labels(observations)
         result = reconcile_labels(v1, v2)
         self.assertEqual(result["matched_rows"], 8822)
@@ -662,11 +671,9 @@ class LabelTests(unittest.TestCase):
 
 
 class V2BuildTests(unittest.TestCase):
+    @unittest.skipUnless(CANONICAL_OBSERVATIONS.is_file(), LOCAL_DATA_REQUIRED)
     def test_report_only_hpi_eligibility_recalculates_exclusions(self) -> None:
-        observations = pd.read_csv(
-            ROOT / "data/processed/freddie/release47_2019Q1_matched_250_canonical.csv",
-            dtype={"loan_id": str},
-        )
+        observations = pd.read_csv(CANONICAL_OBSERVATIONS, dtype={"loan_id": str})
         candidates = build_one_month_labels(observations)
         inventory = json.loads((ROOT / "governance/macro_source_inventory_v2.json").read_bytes())
         releases = {snapshot[0]: snapshot[1] for snapshot in inventory["fhfa_hpi"]["snapshots"]}
@@ -749,8 +756,9 @@ class V2BuildTests(unittest.TestCase):
 
 
 class QualifiedV1ImmutabilityTests(unittest.TestCase):
+    @unittest.skipUnless(V1_ARTIFACT.is_file(), LOCAL_DATA_REQUIRED)
     def test_qualified_v1_identity_is_immutable(self) -> None:
-        path = ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv"
+        path = V1_ARTIFACT
         stat = path.stat()
         digest = hashlib.sha256(path.read_bytes()).hexdigest().upper()
         with path.open("r", encoding="utf-8", newline="") as handle:
@@ -851,8 +859,11 @@ class QualifiedV1ImmutabilityTests(unittest.TestCase):
 
 
 class OptionDProductionEvidenceTests(unittest.TestCase):
+    @unittest.skipUnless(
+        V2_ARTIFACT.is_file() and V2_QUALIFICATION.is_file(), LOCAL_DATA_REQUIRED
+    )
     def test_option_d_production_artifact_and_model_boundary(self) -> None:
-        artifact_path = ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v2.csv"
+        artifact_path = V2_ARTIFACT
         artifact = pd.read_csv(artifact_path, dtype={"loan_id": str})
         self.assertEqual(len(artifact), 8822)
         self.assertEqual(artifact.duplicated(["loan_id", "as_of_month"]).sum(), 0)
@@ -872,12 +883,7 @@ class OptionDProductionEvidenceTests(unittest.TestCase):
         self.assertFalse(prohibited & set(artifact))
         self.assertIn("original_cltv", artifact)
 
-        qualification = json.loads(
-            (
-                ROOT / "data/processed/freddie/"
-                "prepayguard_one_month_ahead_modeling_v2_qualification.json"
-            ).read_bytes()
-        )
+        qualification = json.loads(V2_QUALIFICATION.read_bytes())
         self.assertEqual(qualification["dataset_contract_status"], "QUALIFIED")
         self.assertTrue(all(qualification["gates"].values()))
         self.assertEqual(qualification["label_reconciliation"]["label_matches"], 8822)
