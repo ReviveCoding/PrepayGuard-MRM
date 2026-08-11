@@ -27,6 +27,9 @@ from prepayguard.temporal.provenance import (  # noqa: E402
 )
 
 API = "https://api.stlouisfed.org/fred"
+FRED_SCHEME = "https"
+FRED_HOST = "api.stlouisfed.org"
+FRED_PATH_PREFIX = "/fred/"
 V1 = ROOT / "data/processed/freddie/prepayguard_one_month_ahead_modeling_v1.csv"
 DERIVED = ROOT / "data/processed/macro/laus_point_in_time_v2.csv"
 LEDGER = ROOT / "governance/laus_acquisition_v2.json"
@@ -76,17 +79,42 @@ def _sha256(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest().upper()
 
 
+def _validate_fred_url(url: str) -> str:
+    """Return a FRED URL only when it stays inside the approved HTTPS boundary."""
+    parsed = urllib.parse.urlsplit(url)
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError("FRED URL contains an invalid port") from exc
+
+    if parsed.scheme != FRED_SCHEME:
+        raise ValueError("FRED URL must use HTTPS")
+    if parsed.username is not None or parsed.password is not None:
+        raise ValueError("FRED URL must not contain embedded credentials")
+    if parsed.hostname != FRED_HOST:
+        raise ValueError("FRED URL must use the official API host")
+    if port not in (None, 443):
+        raise ValueError("FRED URL must use the standard HTTPS port")
+    if not parsed.path.startswith(FRED_PATH_PREFIX):
+        raise ValueError("FRED URL must stay under the official API path")
+    if parsed.fragment:
+        raise ValueError("FRED URL must not contain a fragment")
+    return url
+
+
 def _request(
     endpoint: str, parameters: dict[str, Any], api_key: str
 ) -> tuple[bytes, dict[str, Any]]:
     public_parameters = dict(parameters)
     request_parameters = {**parameters, "file_type": "json", "api_key": api_key}
-    url = f"{API}/{endpoint}?{urllib.parse.urlencode(request_parameters)}"
+    url = _validate_fred_url(
+        f"{API}/{endpoint}?{urllib.parse.urlencode(request_parameters)}"
+    )
     last_error = ""
     for attempt in range(1, 4):
         retrieved_at = datetime.now(UTC).isoformat().replace("+00:00", "Z")
         try:
-            with urllib.request.urlopen(url, timeout=45) as response:
+            with urllib.request.urlopen(url, timeout=45) as response:  # nosec B310
                 raw = response.read()
                 status = int(response.status)
             if status != 200:
