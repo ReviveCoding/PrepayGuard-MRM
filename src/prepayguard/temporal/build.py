@@ -343,7 +343,7 @@ def serialize_v2_bundle(
     artifact_bytes = _csv_bytes(frames.artifact)
     lineage_bytes = _jsonl_bytes(frames.lineage)
     raw_hashes = sorted(set(frames.provenance["raw_sha256"]))
-    feature_controls = {feature: "PASS" for feature in RECALCULATED_FEATURES}
+    feature_controls = dict.fromkeys(RECALCULATED_FEATURES, "PASS")
     manifest = {
         "artifact": {
             "bytes": len(artifact_bytes),

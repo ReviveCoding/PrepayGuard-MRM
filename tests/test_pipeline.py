@@ -40,7 +40,7 @@ class PipelineTests(unittest.TestCase):
             passing_gate = {
                 "status": "PROMOTE_TO_FINAL",
                 "passed": True,
-                "checks": {name: True for name in PROMOTION_CHECK_NAMES},
+                "checks": dict.fromkeys(PROMOTION_CHECK_NAMES, True),
                 "failed_checks": [],
                 "policy": {},
             }

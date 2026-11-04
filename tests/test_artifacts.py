@@ -18,7 +18,7 @@ from prepayguard.validation.gates import PROMOTION_CHECK_NAMES
 class ArtifactTests(unittest.TestCase):
     @staticmethod
     def _failed_checks() -> dict[str, bool]:
-        return {name: False for name in PROMOTION_CHECK_NAMES}
+        return dict.fromkeys(PROMOTION_CHECK_NAMES, False)
 
     def _bundle(self, root: Path) -> None:
         for name in ARTIFACT_FILES:
@@ -140,7 +140,7 @@ class ArtifactTests(unittest.TestCase):
             results["promotion_gate"] = {
                 "passed": True,
                 "status": "PROMOTE_TO_FINAL",
-                "checks": {name: True for name in PROMOTION_CHECK_NAMES},
+                "checks": dict.fromkeys(PROMOTION_CHECK_NAMES, True),
                 "failed_checks": [],
             }
             results_path.write_text(json.dumps(results), encoding="utf-8")
@@ -196,7 +196,7 @@ class ArtifactTests(unittest.TestCase):
             self._bundle(root)
             results_path = root / "results.json"
             results = json.loads(results_path.read_text(encoding="utf-8"))
-            results["promotion_gate"]["checks"] = {name: True for name in PROMOTION_CHECK_NAMES}
+            results["promotion_gate"]["checks"] = dict.fromkeys(PROMOTION_CHECK_NAMES, True)
             results["promotion_gate"]["failed_checks"] = []
             results_path.write_text(json.dumps(results), encoding="utf-8")
             write_artifact_manifest(
