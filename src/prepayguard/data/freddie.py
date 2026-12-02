@@ -140,7 +140,9 @@ def _load_mapping(path: str | Path) -> dict[str, Any]:
     return mapping
 
 
-def _read_source(path: str | Path, mapping: dict[str, Any]) -> pd.DataFrame:
+def _read_source(
+    path: str | Path, mapping: dict[str, Any], columns: set[str] | None = None
+) -> pd.DataFrame:
     if mapping.get("has_header", True) is not True:
         raise ValueError(
             "Headerless files are not accepted directly. Apply the official Release 47 headers "
@@ -149,7 +151,14 @@ def _read_source(path: str | Path, mapping: dict[str, Any]) -> pd.DataFrame:
     delimiter = mapping.get("delimiter", "|")
     if not isinstance(delimiter, str) or len(delimiter) != 1 or delimiter in {"\r", "\n", "\0"}:
         raise ValueError("delimiter must be exactly one non-control character")
-    return pd.read_csv(path, sep=delimiter, dtype=str, low_memory=False)
+    if columns is None:
+        return pd.read_csv(path, sep=delimiter, dtype=str, low_memory=False)
+    # Project after parsing each bounded chunk so malformed extra fields still raise.
+    with pd.read_csv(path, sep=delimiter, dtype=str, low_memory=False, chunksize=8192) as reader:
+        return pd.concat(
+            [chunk.loc[:, chunk.columns.isin(columns)].copy() for chunk in reader],
+            ignore_index=False,
+        )
 
 
 def inspect_freddie_inputs(
@@ -224,10 +233,14 @@ def prepare_freddie_panel(
 ) -> pd.DataFrame:
     mapping = _load_mapping(mapping_path)
     origination = _rename_exact(
-        _read_source(origination_path, mapping), mapping["origination_columns"], "origination"
+        _read_source(origination_path, mapping, set(mapping["origination_columns"].values())),
+        mapping["origination_columns"],
+        "origination",
     )
     performance = _rename_exact(
-        _read_source(performance_path, mapping), mapping["performance_columns"], "performance"
+        _read_source(performance_path, mapping, set(mapping["performance_columns"].values())),
+        mapping["performance_columns"],
+        "performance",
     )
     if origination["loan_id"].duplicated().any():
         raise ValueError("Origination file must have one row per loan_id")
