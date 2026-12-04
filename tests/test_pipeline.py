@@ -44,8 +44,14 @@ class PipelineTests(unittest.TestCase):
                 "failed_checks": [],
                 "policy": {},
             }
-            with mock.patch("prepayguard.pipeline.promotion_gate", return_value=passing_gate):
+            with (
+                mock.patch("prepayguard.pipeline.promotion_gate", return_value=passing_gate),
+                mock.patch(
+                    "prepayguard.pipeline._data_fingerprint", wraps=_data_fingerprint
+                ) as fingerprint,
+            ):
                 results = run_experiment(panel, config, directory, "synthetic")
+            fingerprint.assert_called_once()
             self.assertTrue(results["promotion_gate"]["passed"])
             self.assertEqual(results["final_test"]["status"], "UNLOCKED_AFTER_GATE")
             for filename in [

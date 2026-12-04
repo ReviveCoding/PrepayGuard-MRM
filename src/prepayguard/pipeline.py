@@ -41,7 +41,10 @@ RUN_ID_SCHEMA_VERSION = "2"
 
 
 def _stable_run_id(config: AppConfig, data_mode: str, panel: pd.DataFrame) -> str:
-    data_fingerprint = _data_fingerprint(panel)
+    return _run_id_from_fingerprint(config, data_mode, _data_fingerprint(panel))
+
+
+def _run_id_from_fingerprint(config: AppConfig, data_mode: str, data_fingerprint: str) -> str:
     payload = {
         "run_id_schema_version": RUN_ID_SCHEMA_VERSION,
         "package_version": __version__,
@@ -157,7 +160,7 @@ def run_experiment(
         valuation_frame = split["hard_test"]
         valuation_source = f"nonpromoted_fallback_{selected_baseline}_hard_test"
     data_fingerprint = _data_fingerprint(panel)
-    run_id = _stable_run_id(config, data_mode, panel)
+    run_id = _run_id_from_fingerprint(config, data_mode, data_fingerprint)
     results: dict[str, Any] = {
         "experiment": {
             "name": config.experiment.name,
