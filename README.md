@@ -1,10 +1,8 @@
 # PrepayGuard-MRM
 
-PrepayGuard-MRM is a leakage-resistant mortgage prepayment modeling and model-risk-validation
-framework. The repository is a development codebase; it does **not** contain a validated,
-production-ready, promoted, calibrated, approved, or deployable model.
+Could the model have used each mortgage feature on the date it made the forecast? A timing audit determined which features qualified for development. The model has no production validation or deployment approval.
 
-The pipeline checks which inputs were available at each forecast date. Option D kept all 8,822 candidate rows and the original combined loan-to-value ratio (`original_cltv`). PMMS and LAUS met the timing requirements. The design excluded the FHFA house price index and derived estimates of current loan-to-value because the index failed the availability check. Closeout covered data and software checks only.
+Option D kept all 8,822 candidate rows and the original combined loan-to-value ratio (`original_cltv`). PMMS and LAUS met the timing requirements. The design excluded the FHFA house price index and derived estimates of current loan-to-value because the index failed the availability check. Closeout covered data and software checks only.
 
 The authoritative project record is [PREPAYGUARD_MRM_FINAL_REPORT.md](PREPAYGUARD_MRM_FINAL_REPORT.md).
 
