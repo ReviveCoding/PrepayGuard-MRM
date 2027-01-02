@@ -12,6 +12,16 @@ from prepayguard.data.schema import EVENT_CENSOR, EVENT_CREDIT, EVENT_NONE, EVEN
 ROW_KEY = ("loan_id", "as_of_month")
 
 
+def _canonical_loan_ids(values: pd.Series) -> pd.Series:
+    # Casting nulls to text can merge unrelated loans before the next-month shift.
+    if values.isna().any():
+        raise ValueError("loan_id must be non-null and non-empty")
+    ids = values.astype(str).str.strip()
+    if ids.eq("").any():
+        raise ValueError("loan_id must be non-null and non-empty")
+    return ids
+
+
 def _canonical_months(values: pd.Series, field: str) -> pd.Series:
     try:
         parsed = pd.to_datetime(values, errors="coerce", format="mixed")
@@ -38,9 +48,7 @@ def build_one_month_labels(observations: pd.DataFrame) -> pd.DataFrame:
     if missing:
         raise ValueError(f"Freddie observations are missing columns: {sorted(missing)}")
     frame = observations.copy()
-    frame["loan_id"] = frame["loan_id"].astype(str).str.strip()
-    if frame["loan_id"].eq("").any():
-        raise ValueError("loan_id must be non-empty")
+    frame["loan_id"] = _canonical_loan_ids(frame["loan_id"])
     frame["report_month"] = _canonical_months(frame["report_month"], "report_month")
     if frame[["loan_id", "report_month"]].duplicated().any():
         raise ValueError("Freddie observation row keys must be unique")
@@ -82,7 +90,7 @@ def _keyed_labels(frame: pd.DataFrame, name: str) -> pd.DataFrame:
     if missing:
         raise ValueError(f"{name} labels are missing columns: {sorted(missing)}")
     result = frame[["loan_id", "as_of_month", "prepay_next_month"]].copy()
-    result["loan_id"] = result["loan_id"].astype(str)
+    result["loan_id"] = _canonical_loan_ids(result["loan_id"])
     result["as_of_month"] = _canonical_months(result["as_of_month"], f"{name}.as_of_month")
     if result[list(ROW_KEY)].duplicated().any():
         raise ValueError(f"{name} row keys are not unique")

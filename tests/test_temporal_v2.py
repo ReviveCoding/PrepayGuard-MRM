@@ -644,6 +644,28 @@ New York 200 190 10 5.0 202 193 9 4.5
 
 
 class LabelTests(unittest.TestCase):
+    def test_missing_ids_cannot_link_observations_or_labels(self) -> None:
+        rows = _observations().iloc[:2].copy()
+        rows.loc[rows.index[1], "event_type"] = "credit"
+        valid = build_one_month_labels(rows)
+        for missing in (None, pd.NA, float("nan"), "  "):
+            with self.subTest(missing=missing):
+                with self.assertRaisesRegex(ValueError, "loan_id"):
+                    build_one_month_labels(rows.assign(loan_id=missing))
+                invalid = valid.assign(loan_id=missing)
+                with self.assertRaisesRegex(ValueError, "loan_id"):
+                    reconcile_labels(invalid, valid)
+                with self.assertRaisesRegex(ValueError, "loan_id"):
+                    reconcile_labels(valid, invalid)
+
+    def test_ids_are_normalized_before_reconciliation(self) -> None:
+        valid = build_one_month_labels(_observations().iloc[:2])
+        left = valid.assign(loan_id="  001 ")
+        right = valid.assign(loan_id="001")
+        self.assertEqual(reconcile_labels(left, right)["matched_rows"], 1)
+        with self.assertRaisesRegex(ValueError, "row keys"):
+            reconcile_labels(pd.concat([left, right]), right)
+
     def test_consecutive_month_labels_and_missing_next_month_filter(self) -> None:
         observations = _observations().iloc[[0, 1, 3]].copy()
         labels = build_one_month_labels(observations)
