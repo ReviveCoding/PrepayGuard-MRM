@@ -44,7 +44,7 @@ dev = [
   "twine>=5,<7",
   "types-PyYAML>=6,<7",
 ]
-parquet = ["pyarrow>=15,<22"]
+parquet = ["pyarrow>=15,<26"]
 
 [project.scripts]
 prepayguard = "prepayguard.cli:main"
